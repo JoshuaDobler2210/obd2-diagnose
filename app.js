@@ -395,6 +395,7 @@ function setValue(key, name, unit, value) {
 const val = key => S.values[key]?.value;
 const pidValue = n => val('p' + n);
 const brandValue = pred => Object.entries(S.values).find(([k, v]) => k[0] === 'd' && pred(v))?.[1].value;
+const carKey = () => (S.vehicle === 'mb-citan' ? 'citan' : S.brand); // Citan = Renault-Technik
 
 async function liveToggle() {
   if (S.liveOn) { await stopLive(); return say('Live-Daten gestoppt.'); }
@@ -416,7 +417,7 @@ async function liveLoop() {
   const elm = S.elm, diag = S.diag;
   const std = Object.keys(PIDS).map(Number).filter(n => PIDS[n][3] !== false && elm.supported.has(n));
   const fast = FAST.filter(n => std.includes(n)), slow = std.filter(n => !fast.includes(n));
-  let brand = (LIVE[S.vehicle === 'mb-citan' ? 'citan' : S.brand] || []).filter(x => !x.diesel || S.diesel).slice().sort((a, b) => a.mod.req - b.mod.req);
+  let brand = (LIVE[carKey()] || []).filter(x => !x.diesel || S.diesel).slice().sort((a, b) => a.mod.req - b.mod.req);
   if (elm.proto < 6) brand = [];
   let slowAt = 0, cycle = 0, probed = false;
   while (S.liveOn && S.elm === elm) {
@@ -429,16 +430,18 @@ async function liveLoop() {
       if (d) setValue('p' + n, PIDS[n][0], PIDS[n][1], PIDS[n][2](d));
     }
     if (brand.length && cycle % 5 === 0) {
-      const alive = [];
+      const alive = [], seen = new Map(); // gleiche Kennung nur einmal abfragen
       await diag.run(async () => {
         for (const item of brand) {
           if (!S.liveOn) return;
           try {
-            const v = item.dec(await diag.readDid(item.mod, item.did));
+            const id = `${item.mod.req}-${item.did}`, key = `d${id}-${item.name}`;
+            if (!seen.has(id)) seen.set(id, await diag.readDid(item.mod, item.did));
+            const v = item.dec(seen.get(id));
             if (!Number.isFinite(v)) continue;
-            setValue(`d${item.mod.req}-${item.did}`, item.name, item.unit, v);
-            if (item.oil) S.values[`d${item.mod.req}-${item.did}`].oil = true;
-            if (item.dpf) S.values[`d${item.mod.req}-${item.did}`].dpf = true;
+            setValue(key, item.name, item.unit, v);
+            if (item.oil) S.values[key].oil = true;
+            if (item.dpf) S.values[key].dpf = true;
             alive.push(item);
           } catch (e) { if (e instanceof Aborted) throw e; if (probed) alive.push(item); }
         }
@@ -824,8 +827,8 @@ async function usedCar() {
     const std = await readPid(0xA6);
     if (std != null) km.push(['Kilometerzähler (OBD)', std]);
     if (elm.proto >= 6) await diag.run(async () => {
-      for (const s of ODO[S.brand] || []) {
-        try { const v = s.dec(await diag.readDid(s.mod, s.did)); if (v > 0) km.push([s.name, v]); }
+      for (const s of ODO[carKey()] || []) {
+        try { const v = s.dec(await diag.readDid(s.mod, s.did)); if (v > 0 && v < 2e6) km.push([s.name, v]); }
         catch (e) { if (e instanceof Aborted) throw e; }
       }
     });
@@ -935,9 +938,10 @@ function renderWeak() {
     ${w.url ? `<p><a href="${w.url}" target="_blank" rel="noopener">Quelle</a></p>` : ''}</details>`).join('') : '<p class="mut">Für diese Marke nichts hinterlegt.</p>';
 }
 function renderService() {
-  const items = SERVICE.filter(s => s.brand === S.brand);
+  const items = SERVICE.filter(s => (s.vehicle ? s.vehicle === S.vehicle : s.brand === S.brand));
   $('service').innerHTML = items.length ? items.map(s => `<details><summary>${esc(s.title)}</summary>${list('ol', s.steps)}
-    <p><a href="${s.url}" target="_blank" rel="noopener">Quelle</a></p></details>`).join('') : '<p class="mut">Für diese Marke nichts hinterlegt. Manche VW: Kombiinstrument, Anpassung Kanal 2 (siehe Codieren).</p>';
+    ${s.note ? `<p class="mut">${esc(s.note)}</p>` : ''}<p><a href="${s.url}" target="_blank" rel="noopener">Quelle</a></p></details>`).join('')
+    : `<p class="mut">Für dieses Fahrzeug nichts hinterlegt.${S.brand === 'vw' ? ' Manche VW: Kombiinstrument, Anpassung Kanal 2 (siehe Codieren).' : ''}</p>`;
 }
 
 async function copyLog() {

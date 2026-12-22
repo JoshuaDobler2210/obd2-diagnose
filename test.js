@@ -278,6 +278,23 @@ test('Stopp bricht ab', async () => {
   std(s.t);
 });
 
+test('Citan: Herstellerwerte und Kilometerstände aus Renault-Technik', async () => {
+  const s = await setup('citan');
+  const got = await s.diag.run(async () => {
+    const out = [];
+    for (const item of data.LIVE.citan) out.push([item.name, +item.dec(await s.diag.readDid(item.mod, item.did)).toFixed(2)]);
+    for (const src of data.ODO.citan) out.push([src.name, src.dec(await s.diag.readDid(src.mod, src.did))]);
+    return out;
+  });
+  assert.deepStrictEqual(Object.fromEntries(got), { 'Öltemperatur (berechnet)': 84, 'Rußmasse Partikelfilter': 6.5, 'km seit Regeneration': 212,
+    'Abgas vor Partikelfilter': 310, 'Ölwechsel fällig in': 8400, 'Reifendruck vorne links': 2.5, 'Reifendruck vorne rechts': 2.5,
+    'Reifendruck hinten links': 2.6, 'Reifendruck hinten rechts': 2.6, Kombiinstrument: 121512, 'Motorsteuergerät': 121500 });
+  // Kein Wert vom Steuergerät darf nicht als Zahl erscheinen
+  const oil = data.LIVE.citan[0], tyre = data.LIVE.citan[5];
+  assert.ok(Number.isNaN(oil.dec([0xFF, 0xFF])) && Number.isNaN(tyre.dec([0, 0, 0, 0, 0, 0, 0, 0])));
+  std(s.t); clean(s.t);
+});
+
 test('Adapter ohne ATV1 nutzt eigenes CAN-Protokoll und stellt danach zurück', async () => {
   const s = await setup('t6', { quirks: { noV1: true } });
   const r = await s.diag.run(() => s.diag.readModule(tp(0x19)));

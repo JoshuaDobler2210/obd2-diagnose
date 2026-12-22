@@ -6,6 +6,10 @@ const u16 = d => d[0] * 256 + d[1];
 const s16 = d => (u16(d) > 0x7FFF ? u16(d) - 0x10000 : u16(d));
 const u24 = d => d[0] * 65536 + d[1] * 256 + d[2];
 const u32 = d => d[0] * 16777216 + u24(d.slice(1));
+const r16 = d => (u16(d) === 0xFFFF ? NaN : u16(d)); // FFFF = kein Wert
+const r24 = d => (u24(d) === 0xFFFFFF ? NaN : u24(d));
+// Renault-Reifendruck: 4 x 16 Bit, Rohwert x 0,75 = kPa
+const tyre = i => d => { const raw = u16(d.slice(2 * i)); return raw > 0 && raw < 1023 ? raw * 0.75 / 100 : NaN; };
 
 // ---------- Fahrzeugauswahl ----------
 const VEHICLES = [
@@ -132,7 +136,17 @@ const LIVE = {
     L(0x726, 0x72E, 0x2815, 'Reifendruck hinten rechts', 'bar', d => u16(d) / 20 * 0.0689476, { tyre: true }),
     L(0x726, 0x72E, 0x2816, 'Reifendruck hinten links', 'bar', d => u16(d) / 20 * 0.0689476, { tyre: true })
   ],
-  citan: [], // Renault-Motorsteuergerät: Herstellerwerte nicht bestätigt, nur Standard-Werte
+  citan: [ // Renault-Technik: Community-Daten für Renault/Dacia (OBDb), am Citan nicht bestätigt
+    L(0x7E0, 0x7E8, 0x2007, 'Öltemperatur (berechnet)', '°C', d => r16(d) / 10 - 273, { oil: true }),
+    L(0x7E0, 0x7E8, 0x242C, 'Rußmasse Partikelfilter', 'g', d => r16(d) / 100, { diesel: true }),
+    L(0x7E0, 0x7E8, 0x24A9, 'km seit Regeneration', 'km', r24, { diesel: true }),
+    L(0x7E0, 0x7E8, 0x2442, 'Abgas vor Partikelfilter', '°C', d => r16(d) / 10 - 40, { diesel: true, dpf: true }),
+    L(0x7E0, 0x7E8, 0x2110, 'Ölwechsel fällig in', 'km', r24),
+    L(0x745, 0x765, 0x6300, 'Reifendruck vorne links', 'bar', tyre(0), { tyre: true }),
+    L(0x745, 0x765, 0x6300, 'Reifendruck vorne rechts', 'bar', tyre(1), { tyre: true }),
+    L(0x745, 0x765, 0x6300, 'Reifendruck hinten links', 'bar', tyre(2), { tyre: true }),
+    L(0x745, 0x765, 0x6300, 'Reifendruck hinten rechts', 'bar', tyre(3), { tyre: true })
+  ],
   mercedes: [
     L(0x7E0, 0x7E8, 0x2095, 'Öltemperatur', '°C', d => d[0] * 0.75 - 47.8, { oil: true }),
     L(0x7E0, 0x7E8, 0x2071, 'Raildruck', 'bar', d => u16(d) * 0.4998701 / 100),
@@ -146,6 +160,7 @@ const ODO = {
   vw: [km(0x714, 0x77E, 'Kombiinstrument', 0x2203), km(0x7E0, 0x7E8, 'Motorsteuergerät', 0x295A)],
   ford: [km(0x720, 0x728, 'Kombiinstrument', 0x404C, d => u24(d) / 10), km(0x7E0, 0x7E8, 'Motorsteuergerät', 0xDD01),
     km(0x726, 0x72E, 'Karosserie', 0xDD01), km(0x760, 0x768, 'ABS', 0xDD01), km(0x7E1, 0x7E9, 'Getriebe', 0xDD01)],
+  citan: [km(0x743, 0x763, 'Kombiinstrument', 0x0207), km(0x7E0, 0x7E8, 'Motorsteuergerät', 0x2006)],
   mercedes: [km(0x60A, 0x481, 'Kombiinstrument', 0x0001)]
 };
 
@@ -171,7 +186,8 @@ const WEAK = [
 // ---------- Service-Anzeige zurücksetzen ----------
 const SERVICE = [
   { brand: 'vw', title: 'VW T6: Öl-/Inspektionsanzeige (ohne Tester)', steps: ['Zündung aus', '„0.0/SET“-Taste am Kombiinstrument gedrückt halten', 'Zündung einschalten, Taste loslassen', 'Angezeigte Abfrage bestätigen', 'Je nach Baujahr abweichend – sonst über „VW-Anpassung“ unter Codieren'], url: 'https://carwiki.de/vw-transporter-inspektion-zuruecksetzen/' },
-  { brand: 'mercedes', title: 'Mercedes C-Klasse W204 (Lenkradtasten)', steps: ['Zündung Stellung 1', '„Telefon abheben“ und „OK“ am Lenkrad gleichzeitig halten', 'Werkstattmenü öffnet sich – Service bestätigen', 'Gilt nicht für Citan/Vito'], url: 'https://www.mercedes-forum.com/threads/w204-s204-service-intervallanzeige-zurueckstellen.66839/' }
+  { vehicle: 'mb-citan', title: 'Citan: Serviceanzeige über den Tacho-Knopf (unbestätigt)', steps: ['Zündung an (Schlüsselstellung II), Motor aus', 'Knopf am Kombiinstrument so oft drücken, bis der Schraubenschlüssel mit dem Wert erscheint', 'Denselben Knopf etwa 10 Sekunden halten, bis das neue Intervall angezeigt wird', 'Zur Kontrolle Zündung aus, kurz warten, wieder an'], note: 'Aus einer unabhängigen Anleitung, nicht von Mercedes. Klappt es nicht: Betriebsanleitung oder Werkstattgerät.', url: 'https://servicereset.net/maintenance/mercedes-benz-citan-2012-2016-maintenance-indicator-reset/' },
+  { vehicle: 'mb', brand: 'mercedes', title: 'Mercedes C-Klasse W204 (Lenkradtasten)', steps: ['Zündung Stellung 1', '„Telefon abheben“ und „OK“ am Lenkrad gleichzeitig halten', 'Werkstattmenü öffnet sich – Service bestätigen', 'Gilt nicht für Citan/Vito'], url: 'https://www.mercedes-forum.com/threads/w204-s204-service-intervallanzeige-zurueckstellen.66839/' }
 ];
 
 // ---------- Codier-Katalog ----------
@@ -207,8 +223,10 @@ const CATALOG = [
   t6('Radio: verstecktes Menü, Offroad-Anzeige, Rückfahrkamera, USB fürs iPhone', 'tool', 'Radio/Navigation (5F) mit Login 20103, je nach Ausbau.'),
   { vehicle: 'vw', title: 'Öl-Service zurücksetzen (viele VW bis ca. 2018)', how: 'app', what: 'Kombiinstrument (17), Anpassung Kanal 02 auf 0 – über „VW-Anpassung“. Für dein Modell vorher den gelesenen Wert prüfen; für T6 nicht bestätigt.', url: 'https://www.vag-coding.net' },
   { vehicle: 'vw', title: 'Weitere Codierungen (Komfort, Licht, Anzeige)', how: 'tool', what: 'Fast alles über VCDS oder OBDeleven. Die App liest und sichert die Codierung.', url: 'https://www.vag-coding.net' },
-  { vehicle: 'mb-citan', title: 'Citan: Start-Stopp, Tagfahrlicht, Verriegeln …', how: 'tool', what: 'Der Citan ist technisch ein Renault Kangoo. Codieren mit DDT4All (kostenlos, ELM327) und der Renault-Datenbank – genaue Parameter für den Citan sind nicht bestätigt.', url: 'https://github.com/cedricp/ddt4all' },
+  { vehicle: 'mb-citan', title: 'Citan: Öltemperatur, Rußfilter, Reifendruck, Ölwechsel', how: 'app', what: 'Unter „Live“. Die Werte stammen aus Renault-Daten und sind am Citan nicht bestätigt – was dein Auto nicht liefert, blendet die App aus. Für eine Öltemperatur-Anzeige im Tacho ist keine Codierung bekannt.', url: 'https://github.com/OBDb/Renault' },
   { vehicle: 'mb-citan', title: 'Citan: Fehler aller Steuergeräte lesen', how: 'app', what: 'Über „Alle Steuergeräte“ bzw. Tiefensuche. Citan-Adressen sind nicht offiziell dokumentiert.', url: '' },
+  { vehicle: 'mb-citan', title: 'Citan: Start-Stopp dauerhaft aus', how: 'tool', what: 'Nicht mit dieser App. Möglich mit DDT4All oder PyRen und der Renault-Datenbank (Steuergerät UCH). Eine Anleitung ohne Citan-Bezug nennt den Wert „E-B_STOPSTARTINHIBIT_CF“. Berichtet wird auch eine Start-Stopp-Warnmeldung danach. Vorher den alten Wert notieren.', url: 'https://github.com/cedricp/ddt4all' },
+  { vehicle: 'mb-citan', title: 'Citan: Tagfahrlicht, Verriegeln, Komfort', how: 'tool', what: 'DDT4All mit Renault-Datenbank. Für den Citan sind keine bestätigten Werte bekannt.', url: 'https://github.com/cedricp/ddt4all' },
   { vehicle: 'mb-vito', title: 'Vito W447: Codierungen', how: 'tool', what: 'Nur mit Herstellersystemen (Xentry/Vediamo) oder Apps wie Carly (Umfang je nach Baujahr). Steuergeräte sind durch Mercedes-Schlüssel gesperrt.', url: '' },
   { vehicle: 'mb', title: 'Mercedes: Codierungen', how: 'tool', what: 'Xentry/Vediamo; Schreiben ist durch Herstellerschlüssel gesperrt. Lesen und Sichern geht in der App.', url: '' },
   { vehicle: 'ford', title: 'Ford: As-Built-Codierungen', how: 'tool', what: 'FORScan ist das übliche Werkzeug. Die App sichert die As-Built-Blöcke (DE00…) – Schreiben ist meist durch Ford-Schlüssel gesperrt.', url: 'https://forscan.org' }

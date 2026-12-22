@@ -20,7 +20,7 @@ Android und PC: Chrome oder Edge. Am PC geht auch USB.
 | Tab | Inhalt |
 |---|---|
 | Fehler | Codes mit deutscher Erklärung und Prüfschritten, Zustand beim Fehler, HU/AU-Bereitschaft, Selbsttest-Werte, alle Steuergeräte (VW, Ford, Mercedes, Citan), Tiefensuche, Löschen, Bericht teilen |
-| Live | Messwerte inkl. Herstellerwerte, Sprit-Coach, Sprachwarnungen, HUD, Aufzeichnung (CSV), 0–100, Batterietest |
+| Live | Messwerte inkl. Herstellerwerte (VW, Ford, Mercedes; Citan aus Renault-Daten), Sprit-Coach, Sprachwarnungen, HUD, Aufzeichnung (CSV), 0–100, Batterietest |
 | Codieren | T6 Start-Stopp, VW-Anpassung und Codierung, UDS-Werte, „Meine Änderungen“ mit Zurücksetzen |
 | Mehr | Gebrauchtwagen-Check, Datenforscher und Komplettsicherung, Expertenkonsole, Neustart, Schwachstellen, Service, Protokoll |
 

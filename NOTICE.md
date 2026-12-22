@@ -5,7 +5,8 @@
 **Englische Fehlertexte** (`dtc-en.js`): [Wal33D/dtc-database](https://github.com/Wal33D/dtc-database), MIT-Lizenz.
 
 **Herstellerwerte** (Abschnitte `LIVE` und `ODO` in `data.js`): [OBDb](https://github.com/OBDb)
-(ford-focus, ford-transit, mercedes-benz-c-class, mercedes-benz-sprinter, volkswagen-golf, volkswagen-passat),
+(ford-focus, ford-transit, mercedes-benz-c-class, mercedes-benz-sprinter, volkswagen-golf, volkswagen-passat,
+Renault, Dacia-Dokker),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Gekürzt, umbenannt und ins Deutsche übertragen.
 Diese beiden Abschnitte stehen ebenfalls unter CC BY-SA 4.0.
 

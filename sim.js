@@ -70,6 +70,7 @@ function kwp(cfg) {
     if (sid === 0x10) { m.unlocked = false; return [0x50, a]; }
     if (sid === 0x3E) return [0x7E];
     if (sid === 0x11) return [0x51, a];
+    if (sid === 0x22 && m.dids) { const did = (a << 8) | b; return did in m.dids ? [0x62, a, b, ...m.dids[did]] : neg(sid, 0x31); }
     if (sid === 0x1A && !m.renault) {
       if (a === 0x9B) return [0x5A, 0x9B, ...str(m.part, 12), ...str(m.sw, 4),
         ...(m.longCoding ? [m.longCoding.length, 0, 0, 0] : [3, ...u24(m.coding)]), ...m.wsc, ...str(m.system, 20)];
@@ -193,9 +194,10 @@ function citan() {
     key: 'citan', name: 'Mercedes Citan 111 CDI (Demo)', vin, diesel: true,
     obd: { dtcs: { 3: [], 7: [obdCode('P0087')], 10: [] }, mil: false, km: 121500 },
     iso: {
-      0x7E0: uds({ resp: 0x7E8, dids: ident('A4156000000', '1201', 'K9K dCi', vin), dtcs: [dtc('P0087', 0, 0x04)] }),
-      0x745: kwp({ resp: 0x765, renault: true, part: '284B10001R', dtcs: [[0x9003, 0x60]] }),
-      0x743: kwp({ resp: 0x763, renault: true, part: '248100002R' }),
+      // Werte wie in den Renault-Daten: Öl 84 °C, Ruß 6,5 g, 212 km seit Regeneration, 310 °C Abgas
+      0x7E0: uds({ resp: 0x7E8, dids: { ...ident('A4156000000', '1201', 'K9K dCi', vin), 0x2007: u16(3570), 0x242C: u16(650), 0x24A9: u24(212), 0x2442: u16(3500), 0x2110: u24(8400), 0x2006: u24(121500) }, dtcs: [dtc('P0087', 0, 0x04)] }),
+      0x745: kwp({ resp: 0x765, renault: true, part: '284B10001R', dtcs: [[0x9003, 0x60]], dids: { 0x6300: [...u16(333), ...u16(333), ...u16(347), ...u16(347)] } }),
+      0x743: kwp({ resp: 0x763, renault: true, part: '248100002R', dids: { 0x0207: u24(121512) } }),
       0x740: uds({ resp: 0x760, dids: ident('A4159000000', '0101', 'ESP', vin) }),
       0x752: kwp({ resp: 0x772, renault: true, part: '985100003R' })
     },

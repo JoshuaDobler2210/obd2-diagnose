@@ -1,7 +1,42 @@
 # OBD2 Diagnose
 
-- iPhone: Adresse der Seite in der App **Bluefy** öffnen (Safari kann kein Web Bluetooth). Adapter: Bluetooth LE.
-- Android / PC: Chrome oder Edge. Klassisches Bluetooth oder USB nur über die serielle Verbindung (PC).
-- WLAN-Adapter gehen nicht.
+Web-App, die über einen OBD2-Adapter Fehlercodes liest, erklärt und löscht, Messwerte zeigt und bei manchen
+Autos Einstellungen ändert – jede Änderung mit Sicherung zum Zurücksetzen. Privates Projekt.
 
-Noch nicht mit echtem Adapter getestet, nur mit Demo-Daten. Tests: `node test.js`
+**Öffnen:** https://joshuadobler2210.github.io/obd2-diagnose/
+
+## Start am iPhone
+
+1. Adapter mit **Bluetooth LE** besorgen, z. B. *Vgate iCar Pro BLE 4.0* oder *OBDLink CX*.
+   WLAN-Adapter und „klassisches“ Bluetooth gehen am iPhone nicht.
+2. App **Bluefy** aus dem App Store laden und die Adresse darin öffnen (Safari kann kein Bluetooth).
+3. Adapter in die OBD-Buchse (meist unter dem Lenkrad), Zündung an, Motor aus.
+4. „Adapter verbinden (Bluetooth)“. Den Adapter vorher nicht in den iPhone-Einstellungen koppeln.
+
+Android und PC: Chrome oder Edge. Am PC geht auch USB.
+
+## Funktionen
+
+| Tab | Inhalt |
+|---|---|
+| Fehler | Codes mit deutscher Erklärung und Prüfschritten, Zustand beim Fehler, HU/AU-Bereitschaft, Selbsttest-Werte, alle Steuergeräte (VW, Ford, Mercedes, Citan), Tiefensuche, Löschen, Bericht teilen |
+| Live | Messwerte inkl. Herstellerwerte, Sprit-Coach, Sprachwarnungen, HUD, Aufzeichnung (CSV), 0–100, Batterietest |
+| Codieren | T6 Start-Stopp, VW-Anpassung und Codierung, UDS-Werte, „Meine Änderungen“ mit Zurücksetzen |
+| Mehr | Gebrauchtwagen-Check, Datenforscher und Komplettsicherung, Expertenkonsole, Neustart, Schwachstellen, Service, Protokoll |
+
+## Schutzregeln
+
+- Airbag, Bremsen, Lenkung und nicht zugeordnete Steuergeräte sind schreibgeschützt.
+- Vor jeder Änderung: Motor aus und Stillstand, alter Wert wird gesichert, danach Gegenprüfung.
+- Flashen, Speicher schreiben und Eingriffe in den Datenbus sind gesperrt.
+- Änderungen am Fahrzeug auf eigene Verantwortung.
+
+## Stand
+
+**Noch nicht mit echtem Adapter oder Auto getestet**, nur gegen den eingebauten Simulator (`sim.js`).
+Besonders die *lange Anpassung* (T6 Start-Stopp) ist experimentell: Sie speichert nur, wenn Lesen und Test
+genau zum erwarteten Wert passen. Wenn etwas nicht klappt: „Mehr → Protokoll → Kopieren“.
+
+## Entwickeln
+
+`node test.js` (keine Abhängigkeiten). Quellen und Lizenzen: [NOTICE.md](NOTICE.md)

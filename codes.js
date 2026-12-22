@@ -73,16 +73,4 @@ add('dpf','P2002=Partikelfilter Wirkungsgrad zu niedrig, Bank 1;P2452=Differenzd
 add('scr','P2002X=;P204F=Reduktionsmittelsystem Leistung, Bank 1;P20E8=Reduktionsmitteldruck zu niedrig;P20EE=SCR-Katalysator Wirkungsgrad zu niedrig;P2200=NOx-Sensor Stromkreis, Bank 1');
 delete DB.P2002X;
 add('net','U0001=CAN-Bus Hochgeschwindigkeit;U0073=CAN-Bus abgeschaltet;U0100=Keine Kommunikation mit Motorsteuergerät;U0101=Keine Kommunikation mit Getriebesteuergerät;U0121=Keine Kommunikation mit ABS;U0140=Keine Kommunikation mit Karosseriesteuergerät;U0155=Keine Kommunikation mit Kombiinstrument');
-
-function explain(code) {
-  const hit = DB[code];
-  if (hit) { const f = F[hit.fam]; return { known: true, title: hit.t, sev: f.s, causes: f.u, steps: f.c }; }
-  const area = { P: 'Motor/Getriebe', C: 'Fahrwerk', B: 'Karosserie', U: 'Netzwerk' }[code[0]];
-  const maker = code[1] === '1' || (code[1] === '3' && code[0] === 'P' && code[2] < '4') || ('CBU'.includes(code[0]) && (code[1] === '1' || code[1] === '2'));
-  return {
-    known: false, sev: 2,
-    title: `${maker ? 'Herstellerspezifischer' : 'Genormter'} Code, Bereich ${area} (keine Beschreibung in dieser App)`,
-    causes: [maker ? 'Bedeutung hängt von Marke und Modell ab' : 'Noch nicht in der App-Datenbank'],
-    steps: ['Code zusammen mit Marke, Modell und Motor nachschlagen (Link unten)', 'Nicht auf Verdacht Teile tauschen']
-  };
-}
+if (typeof module !== 'undefined') module.exports = { F, DB };

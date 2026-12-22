@@ -1,4 +1,5 @@
 'use strict';
+// Standard-OBD (SAE J1979) über ELM327. Steuergeräte-Zugriff: diag.js
 const hexBytes = s => (s.match(/../g) || []).map(h => parseInt(h, 16));
 
 // Antwort eines ELM327 (mit ATH1, ATS0) in Nachrichten je Steuergerät zerlegen.
@@ -42,15 +43,59 @@ function parseVin(text, proto) {
   return vin.length === 17 ? vin : '';
 }
 
+const u16 = d => d[0] * 256 + d[1];
+// [Name, Einheit, Umrechnung, live?]  live = false: nur für Prüfungen, nicht in der Live-Ansicht
 const PIDS = {
   0x04: ['Motorlast', '%', d => d[0] / 2.55], 0x05: ['Kühlmittel', '°C', d => d[0] - 40],
   0x06: ['Trimm kurz B1', '%', d => d[0] / 1.28 - 100], 0x07: ['Trimm lang B1', '%', d => d[0] / 1.28 - 100],
-  0x0B: ['Saugrohrdruck', 'kPa', d => d[0]], 0x0C: ['Drehzahl', '1/min', d => (d[0] * 256 + d[1]) / 4],
+  0x0B: ['Saugrohrdruck', 'kPa', d => d[0]], 0x0C: ['Drehzahl', '1/min', d => u16(d) / 4],
   0x0D: ['Tempo', 'km/h', d => d[0]], 0x0E: ['Zündwinkel', '°', d => d[0] / 2 - 64],
-  0x0F: ['Ansaugluft', '°C', d => d[0] - 40], 0x10: ['Luftmasse', 'g/s', d => (d[0] * 256 + d[1]) / 100],
-  0x11: ['Drosselklappe', '%', d => d[0] / 2.55], 0x2F: ['Tankfüllung', '%', d => d[0] / 2.55],
-  0x42: ['Bordspannung', 'V', d => (d[0] * 256 + d[1]) / 1000], 0x5C: ['Öltemperatur', '°C', d => d[0] - 40]
+  0x0F: ['Ansaugluft', '°C', d => d[0] - 40], 0x10: ['Luftmasse', 'g/s', d => u16(d) / 100],
+  0x11: ['Drosselklappe', '%', d => d[0] / 2.55], 0x1F: ['Laufzeit seit Start', 's', u16, false],
+  0x21: ['Strecke mit Motorleuchte', 'km', u16, false], 0x23: ['Raildruck', 'bar', d => u16(d) / 10],
+  0x2F: ['Tankfüllung', '%', d => d[0] / 2.55], 0x30: ['Warmstarts seit Löschen', '', d => d[0], false],
+  0x31: ['Strecke seit Löschen', 'km', u16, false], 0x33: ['Luftdruck', 'kPa', d => d[0]],
+  0x3C: ['Katalysatortemperatur', '°C', d => u16(d) / 10 - 40], 0x42: ['Bordspannung', 'V', d => u16(d) / 1000],
+  0x46: ['Außentemperatur', '°C', d => d[0] - 40], 0x49: ['Gaspedal', '%', d => d[0] / 2.55],
+  0x4D: ['Zeit mit Motorleuchte', 'min', u16, false], 0x4E: ['Zeit seit Löschen', 'min', u16, false],
+  0x5C: ['Öltemperatur', '°C', d => d[0] - 40], 0x5E: ['Verbrauch', 'l/h', d => u16(d) / 20],
+  0x78: ['Abgastemperatur vorne', '°C', d => egt(d)], 0x7C: ['Temperatur Partikelfilter', '°C', d => egt(d)],
+  0xA6: ['Kilometerstand', 'km', d => ((d[0] * 16777216) + (d[1] << 16) + (d[2] << 8) + d[3]) / 10, false]
 };
+// PID 78/7C: Byte A = vorhandene Fühler, danach je 2 Byte Temperatur; erster vorhandener Fühler
+function egt(d) {
+  for (let i = 0; i < 4; i++) if (d[0] & (1 << i)) return u16(d.slice(1 + 2 * i)) / 10 - 40;
+  return NaN;
+}
+
+const MONITORS = (mid) => {
+  if (mid >= 0x01 && mid <= 0x10) return `Lambdasonde Bank ${((mid - 1) >> 2) + 1} Sensor ${((mid - 1) & 3) + 1}`;
+  if (mid >= 0x21 && mid <= 0x24) return 'Katalysator Bank ' + (mid - 0x20);
+  if (mid >= 0x31 && mid <= 0x34) return 'Abgasrückführung Bank ' + (mid - 0x30);
+  if (mid >= 0x35 && mid <= 0x38) return 'Nockenwellenverstellung Bank ' + (mid - 0x34);
+  if (mid >= 0x39 && mid <= 0x3D) return 'Tankentlüftung';
+  if (mid >= 0x41 && mid <= 0x50) return 'Lambdasonden-Heizung';
+  if (mid >= 0x71 && mid <= 0x74) return 'Sekundärluft';
+  if (mid >= 0x81 && mid <= 0x84) return 'Kraftstoffsystem Bank ' + (mid - 0x80);
+  if (mid >= 0x85 && mid <= 0x88) return 'Ladedruckregelung';
+  if (mid >= 0x90 && mid <= 0x9F) return 'NOx-Katalysator/SCR';
+  if (mid === 0xA1) return 'Zündaussetzer gesamt';
+  if (mid >= 0xA2 && mid <= 0xAD) return 'Zündaussetzer Zylinder ' + (mid - 0xA1);
+  if (mid >= 0xB0 && mid <= 0xBF) return 'Partikelfilter';
+  return 'Monitor 0x' + mid.toString(16).toUpperCase();
+};
+
+// Mode 06: 46 (MID TID UAS Wert Min Max)*
+function parseMode6(data) {
+  const out = [];
+  for (let i = 1; i + 8 < data.length; i += 9) {
+    const [mid, tid, uas] = data.slice(i, i + 3);
+    const num = k => { const v = data[i + k] * 256 + data[i + k + 1]; return uas >= 0x80 && v > 0x7FFF ? v - 0x10000 : v; };
+    const value = num(3), min = num(5), max = num(7);
+    out.push({ mid, tid, uas, value, min, max, pass: value >= min && value <= max, name: MONITORS(mid) });
+  }
+  return out;
+}
 
 function parseReadiness(d) { // d = Bytes A B C D aus PID 01
   const diesel = !!(d[1] & 8), list = [];
@@ -93,15 +138,40 @@ class Elm {
     if (err) throw new Error('Adapter meldet: ' + err[0].trim() + '. Zündung an?');
     return r;
   }
+  async at(cmd) { return !/\?/.test(await this.send('AT' + cmd)); }
+  async voltage() {
+    const m = (await this.send('ATRV')).match(/(\d+(\.\d+)?)\s*V/i);
+    return m ? parseFloat(m[1]) : null;
+  }
+  async mode6() {
+    const mids = [];
+    for (let base = 0; base <= 0xA0; base += 0x20) {
+      const r = parseFrames(await this.request('06' + base.toString(16).padStart(2, '0').toUpperCase()), this.proto)
+        .filter(m => m.data[0] === 0x46 && m.data[1] === base);
+      if (!r.length) break;
+      let next = false;
+      for (const m of r) for (let i = 0; i < 32; i++) if (m.data[2 + (i >> 3)] & (0x80 >> (i & 7))) {
+        const mid = base + i + 1;
+        if (mid === base + 0x20) next = true; else if (!mids.includes(mid)) mids.push(mid);
+      }
+      if (!next) break;
+    }
+    const results = [];
+    for (const mid of mids) {
+      const r = parseFrames(await this.request('06' + mid.toString(16).padStart(2, '0').toUpperCase(), 10000), this.proto);
+      for (const m of r) if (m.data[0] === 0x46) results.push(...parseMode6(m.data));
+    }
+    return results;
+  }
   async init() {
-    await this.send('ATZ', 8000);
+    this.info = (await this.send('ATZ', 8000)).replace(/ATZ/i, '').trim();
     for (const c of ['ATE0', 'ATL0', 'ATS0', 'ATH1', 'ATSP0']) await this.send(c);
     const first = await this.request('0100', 20000);
     if (!/41\s*00/.test(first)) throw new Error('Kein Steuergerät antwortet. Zündung einschalten.');
     this.proto = parseInt((await this.send('ATDPN')).trim().replace(/^A(?=.)/, ''), 16);
     if (this.proto > 9) throw new Error('Nutzfahrzeug-Protokoll wird nicht unterstützt.');
     this.supported = new Set();
-    for (const base of [0, 0x20, 0x40]) {
+    for (const base of [0, 0x20, 0x40, 0x60, 0x80, 0xA0]) {
       if (base && !this.supported.has(base)) break;
       for (const d of await this.pid(base)) for (let i = 0; i < 32; i++)
         if (d[i >> 3] & (0x80 >> (i & 7))) this.supported.add(base + i + 1);
@@ -128,4 +198,4 @@ class Elm {
       throw new Error('Löschen wurde nicht bestätigt. Zündung an, Motor aus, erneut versuchen.');
   }
 }
-if (typeof module !== 'undefined') module.exports = { parseFrames, parseDtcs, parseVin, parseReadiness, dtcName, Elm };
+if (typeof module !== 'undefined') module.exports = { hexBytes, parseFrames, parseDtcs, parseVin, parseReadiness, parseMode6, dtcName, PIDS, Elm };

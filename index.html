@@ -2,87 +2,337 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151a">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>OBD2 Diagnose</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--fg:#17202b;--mut:#5d6875;--line:#dde1e6;--acc:#1462c4;--red:#c0272d;--amb:#a86400;--grn:#1d7a43}
-@media(prefers-color-scheme:dark){:root{--bg:#11151a;--card:#1a2028;--fg:#e8ecf1;--mut:#9aa5b1;--line:#2c343f;--acc:#5aa2f5;--red:#ff6b70;--amb:#f0b04a;--grn:#55c983}}
+:root{--bg:#f4f5f7;--card:#fff;--fg:#17202b;--mut:#5d6875;--line:#dde1e6;--acc:#1462c4;--red:#c0272d;--amb:#a86400;--grn:#1d7a43;--hi:#eef4fd}
+@media(prefers-color-scheme:dark){:root{--bg:#11151a;--card:#1a2028;--fg:#e8ecf1;--mut:#9aa5b1;--line:#2c343f;--acc:#5aa2f5;--red:#ff6b70;--amb:#f0b04a;--grn:#55c983;--hi:#1d2836}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.95rem;margin:12px 0 4px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 12px 6px}
+.bar{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto}
+.bar b{font-size:1.05rem;margin-right:auto}
+#activity{max-width:760px;margin:2px auto 0;font-size:.82rem;color:var(--mut);min-height:1.3em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#activity.err{color:var(--red);white-space:normal}#activity.ok{color:var(--grn)}
+main{max-width:760px;margin:0 auto;padding:4px 12px calc(84px + env(safe-area-inset-bottom))}
+h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.95rem;margin:12px 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-button,select{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:9px 14px}
-button{cursor:pointer}button.p{background:var(--acc);border-color:var(--acc);color:#fff}button.d{color:var(--red)}
+.card.warn{border-color:var(--amb)}
+button,select,input,textarea,.btn{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:9px 12px}
+button,.btn{cursor:pointer;display:inline-block}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.d{color:var(--red)}
+button.stop{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding:5px 14px}
 button:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.mut{color:var(--mut);font-size:.9rem}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}nav button[aria-selected=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+input,textarea{max-width:100%}
+input[type=search],textarea{width:100%}
+textarea{font-family:ui-monospace,monospace;min-height:90px}
+label{display:block;margin:6px 0;font-size:.92rem}
+label.chk{display:flex;gap:8px;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row label{margin:0}
+.mut{color:var(--mut);font-size:.88rem}
+.pill{font-size:.75rem;border:1px solid currentColor;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.pill.on{color:var(--grn)}.pill.off{color:var(--mut)}.pill.demo{color:var(--amb)}
 section{display:none}section.on{display:block}
-details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer}
-.code{font-family:ui-monospace,monospace;font-weight:700;margin-right:6px}
-.tag{font-size:.75rem;border:1px solid currentColor;border-radius:20px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:9px 0}
+details.card{border-top:1px solid var(--line);padding:12px 14px}
+summary{cursor:pointer}
+details.card>summary{font-weight:600}
+.code{font-family:ui-monospace,monospace;font-weight:700;margin-right:4px}
+.tag{font-size:.73rem;border:1px solid currentColor;border-radius:20px;padding:0 8px;margin-left:6px;white-space:nowrap}
 .s3{color:var(--red)}.s2{color:var(--amb)}.s1{color:var(--grn)}
 ul,ol{margin:4px 0;padding-left:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.val{border:1px solid var(--line);border-radius:8px;padding:8px}.val b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums}
-input[type=search]{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.val{border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.val span{display:block;font-size:.8rem;color:var(--mut);line-height:1.25}
+.val b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.val small{color:var(--mut);margin-left:4px}
+.tip{background:var(--hi);border-radius:8px;padding:9px;margin:10px 0 4px}
+.banner{background:var(--amb);color:#000;border-radius:8px;padding:9px;margin-top:8px;font-weight:600}
 a{color:var(--acc)}
-pre{white-space:pre-wrap;word-break:break-all;font-size:.78rem;max-height:300px;overflow:auto}
-@media print{nav,.noprint,button{display:none!important}section{display:none}#codes{display:block}}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.mono{font-family:ui-monospace,monospace;font-size:.82rem;word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-all;font-size:.75rem;max-height:320px;overflow:auto;margin:6px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px}dt{color:var(--mut)}dd{margin:0;word-break:break-all}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;background:none;padding:9px 2px 8px;font-size:.8rem;line-height:1.2;color:var(--mut)}
+nav button span{display:block;font-size:1.25rem}
+nav button[aria-selected=true]{color:var(--acc);font-weight:700}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);max-width:min(560px,94vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+#hudview{position:fixed;inset:0;z-index:20;background:#000;color:#3dff8f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+#hudview .big{font-size:34vmin;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#hudview .mid{font-size:8vmin;font-variant-numeric:tabular-nums}
+#hudview.mirror .face{transform:scaleX(-1)}
+#hudview .row button{background:#111;color:#ccc;border-color:#333}
+@media print{header,nav,.noprint,button{display:none!important}section{display:none!important}#errors{display:block!important}main{padding:0}}
 </style>
 </head>
 <body>
-<main>
-<h1>OBD2 Diagnose</h1>
-<div id="status" class="mut" role="status">Nicht verbunden</div>
-
-<div class="card noprint">
-  <h2>Verbinden</h2>
-  <p class="mut">Adapter in die OBD-Buchse stecken (meist unter dem Lenkrad), Zündung an.</p>
-  <div class="row">
-    <button class="p" id="bBle">Bluetooth LE</button>
-    <button id="bSer">USB / Bluetooth (COM)</button>
-    <button id="bDemo">Demo ohne Adapter</button>
-    <button id="bOff" disabled>Trennen</button>
+<header>
+  <div class="bar">
+    <b>OBD2 Diagnose</b>
+    <span id="conn" class="pill off">nicht verbunden</span>
+    <button id="stop" class="stop" hidden>STOPP</button>
   </div>
-</div>
+  <div id="activity" role="status" aria-live="polite">Bereit.</div>
+</header>
 
-<nav class="noprint">
-  <button data-t="codes" aria-selected="true">Fehlercodes</button>
-  <button data-t="live" aria-selected="false">Live-Daten</button>
-  <button data-t="ready" aria-selected="false">HU/AU-Status</button>
-  <button data-t="search" aria-selected="false">Code suchen</button>
-  <button data-t="log" aria-selected="false">Protokoll</button>
-</nav>
-
-<section id="codes" class="on">
+<main>
+<!-- ================= START ================= -->
+<section id="start" class="on">
   <div class="card">
-    <div class="row noprint">
-      <button class="p need" id="bRead" disabled>Fehler auslesen</button>
-      <button class="d need" id="bClear" disabled>Fehler löschen</button>
-      <button id="bPrint">Bericht drucken / PDF</button>
+    <h2>Verbinden</h2>
+    <p class="mut">Adapter in die OBD-Buchse stecken (meist unter dem Lenkrad) und Zündung einschalten.</p>
+    <div class="row">
+      <button class="p" data-do="connectBle">Adapter verbinden (Bluetooth)</button>
+      <button data-do="connectSerial" id="serialBtn">USB / COM</button>
+      <button data-do="disconnect" id="offBtn" hidden>Trennen</button>
     </div>
-    <div id="car" class="mut"></div>
-    <div id="result"><p class="mut">Noch nichts ausgelesen.</p></div>
+    <p class="tip" id="iosHint" hidden>Am iPhone kann Safari kein Bluetooth. Öffne diese Seite in der App <b>Bluefy</b> (App Store, kostenlos).</p>
+    <details id="demoBox">
+      <summary>Ohne Adapter ausprobieren (Demo)</summary>
+      <div class="row">
+        <button data-do="demo" data-car="t6">VW T6</button>
+        <button data-do="demo" data-car="ford">Ford</button>
+        <button data-do="demo" data-car="citan">Citan</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="demoRun"> Motor läuft (nur Demo)</label>
+      <p class="mut">Demo-Werte sind erfunden. Änderungen im Demo-Modus werden nicht gespeichert.</p>
+    </details>
+  </div>
+  <div class="card" id="carCard" hidden>
+    <h2>Fahrzeug</h2>
+    <dl id="carInfo"></dl>
+    <label>Fahrzeugtyp <select id="vehicle"></select></label>
+  </div>
+  <div class="card">
+    <h2>So geht's</h2>
+    <ol>
+      <li><b>Verbinden</b> mit Zündung an.</li>
+      <li><b>Fehler</b>: schnell auslesen oder alle Steuergeräte.</li>
+      <li><b>Live</b>: Messwerte, Sprit-Coach, Warnungen, HUD.</li>
+      <li><b>Codieren</b>: ändern nur mit Sicherung, jederzeit zurücksetzbar.</li>
+      <li><b>Mehr</b>: Gebrauchtwagen-Check, Datenforscher, Protokoll.</li>
+    </ol>
   </div>
 </section>
-<section id="live"><div class="card">
-  <div class="row"><button class="p need" id="bLive" disabled>Start</button></div>
-  <div id="values" class="grid" style="margin-top:10px"></div>
-</div></section>
-<section id="ready"><div class="card">
-  <button class="p need" id="bReady" disabled>Prüfen</button>
-  <div id="monitors"></div>
-</div></section>
-<section id="search"><div class="card">
-  <input type="search" id="q" placeholder="z. B. P0420 oder Zündaussetzer" aria-label="Code oder Stichwort">
-  <div id="hits"></div>
-</div></section>
-<section id="log"><div class="card"><h2>Rohdaten</h2><pre id="raw"></pre></div></section>
+
+<!-- ================= FEHLER ================= -->
+<section id="errors">
+  <div class="card noprint">
+    <div class="row">
+      <button class="p" data-do="quickRead" data-need>Schnell auslesen</button>
+      <button data-do="scan" data-need>Alle Steuergeräte</button>
+    </div>
+    <div class="row">
+      <button class="d" data-do="clearStd" data-need>Motor-Fehler löschen</button>
+      <button data-do="share">Bericht teilen</button>
+    </div>
+    <details>
+      <summary>Mehr Suchoptionen</summary>
+      <p class="mut">Tiefensuche: alle Steuergeräte und danach jede Diagnose-Adresse (1–3 Minuten).</p>
+      <button data-do="deepScan" data-need>Tiefensuche</button>
+    </details>
+  </div>
+  <div id="quick"></div>
+  <div id="modules"></div>
+  <div class="card noprint">
+    <h2>Code nachschlagen</h2>
+    <input type="search" id="q" placeholder="z. B. P0420 oder Zündaussetzer" aria-label="Code oder Stichwort">
+    <div id="hits"></div>
+  </div>
+</section>
+
+<!-- ================= LIVE ================= -->
+<section id="live">
+  <div class="card">
+    <div class="row">
+      <button class="p" data-do="liveToggle" data-need id="liveBtn">Live starten</button>
+      <button data-do="hud">HUD</button>
+      <button data-do="voice" id="voiceBtn" aria-pressed="false">Ansagen: aus</button>
+    </div>
+    <div id="banner"></div>
+  </div>
+  <div class="card">
+    <h2>Sprit-Coach</h2>
+    <div class="grid" id="coachGrid"></div>
+    <p class="tip" id="tip">Live starten, dann rechnet der Coach mit.</p>
+    <div class="row">
+      <button data-do="tripReset">Neue Fahrt</button>
+      <label>Preis je Liter <input id="price" inputmode="decimal" size="5" placeholder="1,70"> €</label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Messwerte</h2>
+    <div class="grid" id="values"><p class="mut">Noch keine Werte.</p></div>
+  </div>
+  <div class="card">
+    <h2>Aufzeichnen & Messen</h2>
+    <div class="row">
+      <button data-do="record" id="recBtn">Aufzeichnung starten</button>
+      <button data-do="exportCsv">Aufzeichnung teilen</button>
+    </div>
+    <div class="row">
+      <button data-do="accel" data-need>0–100 messen</button>
+      <button data-do="battery" data-need>Batterie- & Starttest</button>
+    </div>
+    <div id="measure"></div>
+  </div>
+</section>
+
+<!-- ================= CODIEREN ================= -->
+<section id="code">
+  <div class="card warn">
+    <b>Ändern ist experimentell</b> – noch nie an einem echten Auto getestet. Die App sichert jeden alten Wert und schreibt ihn auf Wunsch zurück. Airbag, Bremsen und Lenkung sind gesperrt. Nur bei Zündung an, Motor aus.
+  </div>
+  <div class="card" id="t6card" hidden></div>
+  <div class="card">
+    <h2>Was geht bei deinem Auto</h2>
+    <div id="catalog"><p class="mut">Verbinde zuerst oder wähle unter „Start“ den Fahrzeugtyp.</p></div>
+  </div>
+  <details class="card" id="vagCard" hidden>
+    <summary>VW-Steuergerät: Anpassung & Codierung</summary>
+    <label>Steuergerät <select id="vagMod"></select></label>
+    <h3>Anpassung (Kanal)</h3>
+    <div class="row">
+      <label>Kanal <input id="vagChan" inputmode="numeric" size="4" value="2"></label>
+      <label>Login (falls nötig) <input id="vagLogin" inputmode="numeric" size="7"></label>
+      <label class="chk"><input type="checkbox" id="vagLong"> lang (nur lesen)</label>
+    </div>
+    <div class="row">
+      <button data-do="adaptRead" data-need>Lesen</button>
+      <label>Neuer Wert <input id="vagNew" inputmode="numeric" size="7"></label>
+      <button data-do="adaptWrite" data-need>Schreiben</button>
+    </div>
+    <div id="adaptOut" class="mono"></div>
+    <h3>Codierung</h3>
+    <div class="row">
+      <button data-do="codingRead" data-need>Lesen</button>
+      <label>Neue Codierung <input id="codingNew" inputmode="numeric" size="9" placeholder="0000000"></label>
+      <button data-do="codingWrite" data-need>Schreiben</button>
+    </div>
+    <div id="codingOut" class="mono"></div>
+  </details>
+  <details class="card" id="didCard" hidden>
+    <summary>Wert im Steuergerät ändern (UDS)</summary>
+    <p class="mut">Kennung (DID) lesen, neuen Wert gleicher Länge schreiben. Viele Werte sind durch Herstellerschlüssel geschützt, dann lehnt das Steuergerät ab.</p>
+    <label>Steuergerät <select id="didMod"></select></label>
+    <div class="row">
+      <label>Kennung (hex) <input id="didId" size="5" placeholder="0600"></label>
+      <button data-do="didRead" data-need>Lesen</button>
+    </div>
+    <label>Neuer Wert (hex) <input id="didNew" size="28"></label>
+    <div class="row">
+      <label>Login-Stufe <input id="didLevel" size="3" placeholder="03"></label>
+      <label>Login-Code <input id="didCode" inputmode="numeric" size="7"></label>
+      <button data-do="didWrite" data-need>Schreiben</button>
+    </div>
+    <div id="didOut" class="mono"></div>
+  </details>
+  <div class="card">
+    <h2>Meine Änderungen</h2>
+    <div id="journal"></div>
+    <div class="row">
+      <button data-do="undoAll" data-need>Alle zurücksetzen</button>
+      <button data-do="exportJournal">Sicherung speichern</button>
+      <label class="btn">Sicherung laden<input type="file" id="importFile" hidden accept=".json,application/json"></label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEHR ================= -->
+<section id="more">
+  <details class="card">
+    <summary>Gebrauchtwagen-Check</summary>
+    <p class="mut">Vergleicht Kilometerstände mehrerer Steuergeräte und sucht Spuren von kurz vorher gelöschten Fehlern.</p>
+    <button data-do="usedCar" data-need>Prüfen</button>
+    <div id="usedOut"></div>
+  </details>
+  <details class="card">
+    <summary>Datenforscher & Komplettsicherung</summary>
+    <p class="mut">Liest alle Kennungen eines Bereichs aus – so findet man versteckte Werte. Die Komplettsicherung speichert Kennungen und Codierungen aller gefundenen Steuergeräte.</p>
+    <label>Steuergerät <select id="expMod"></select></label>
+    <div class="row">
+      <label>Von <input id="expFrom" size="5" value="F180"></label>
+      <label>Bis <input id="expTo" size="5" value="F19F"></label>
+      <button data-do="explore" data-need>Forschen</button>
+      <button data-do="exportExplore">Ergebnis teilen</button>
+    </div>
+    <div id="expOut"></div>
+    <button data-do="backupAll" data-need>Komplettsicherung erstellen</button>
+  </details>
+  <details class="card">
+    <summary>Expertenkonsole</summary>
+    <p class="mut">UDS/KWP-Anfragen in Hex, eine pro Zeile, in einer Sitzung. Flashen und Speicherzugriffe sind gesperrt; vor jedem Schreiben wird der alte Wert gesichert.</p>
+    <label>Steuergerät <select id="conMod"></select></label>
+    <div class="row" id="conCustom" hidden>
+      <label>Anfrage-ID <input id="conReq" size="5" placeholder="7E0"></label>
+      <label>Antwort-ID <input id="conResp" size="5" placeholder="7E8"></label>
+    </div>
+    <textarea id="conIn" spellcheck="false" autocapitalize="characters" placeholder="10 03&#10;22 F1 90"></textarea>
+    <button data-do="console" data-need>Senden</button>
+    <pre id="conOut"></pre>
+  </details>
+  <details class="card">
+    <summary>Steuergerät neu starten</summary>
+    <p class="mut">Manchmal nötig, damit eine Änderung wirkt. Nur bei Zündung an, Motor aus.</p>
+    <label>Steuergerät <select id="resetMod"></select></label>
+    <button data-do="reset" data-need>Neu starten</button>
+  </details>
+  <details class="card">
+    <summary>Bekannte Schwachstellen</summary>
+    <div id="weak"></div>
+  </details>
+  <details class="card">
+    <summary>Service-Anzeige zurücksetzen</summary>
+    <div id="service"></div>
+  </details>
+  <details class="card" id="logBox">
+    <summary>Protokoll</summary>
+    <p class="mut">Zeigt, was die App tut. „Kopieren“ und in den Chat einfügen, wenn etwas nicht klappt. Die Fahrgestellnummer wird dabei gekürzt.</p>
+    <button data-do="copyLog">Protokoll kopieren</button>
+    <pre id="log"></pre>
+    <details><summary>Rohdaten vom Adapter</summary><pre id="raw"></pre></details>
+  </details>
+  <details class="card">
+    <summary>Über & Quellen</summary>
+    <p class="mut">Private App. Sie sendet keine Fahrzeugdaten ins Internet. Fehlertexte, Adressen und Protokolle aus offenen Quellen – siehe <a href="NOTICE.md" target="_blank" rel="noopener">NOTICE</a>.</p>
+  </details>
+</section>
 </main>
+
+<nav class="noprint">
+  <button data-tab="start" aria-selected="true"><span>🔌</span>Start</button>
+  <button data-tab="errors" aria-selected="false"><span>⚠️</span>Fehler</button>
+  <button data-tab="live" aria-selected="false"><span>📈</span>Live</button>
+  <button data-tab="code" aria-selected="false"><span>🔧</span>Codieren</button>
+  <button data-tab="more" aria-selected="false"><span>☰</span>Mehr</button>
+</nav>
+
+<div id="hudview" hidden>
+  <div class="face"><div class="big" id="hudSpeed">–</div><div>km/h</div><div class="mid" id="hudRpm">–</div><div class="mid" id="hudTemp">–</div></div>
+  <div class="row"><button data-do="hudMirror">Spiegeln</button><button data-do="hud">Schließen</button></div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <div id="dlgBody"></div>
+    <div class="row"><button value="no">Abbrechen</button><button value="yes" class="p" id="dlgOk">OK</button></div>
+  </form>
+</dialog>
+
 <script src="codes.js"></script>
+<script src="dtc-en.js"></script>
 <script src="obd.js"></script>
+<script src="diag.js"></script>
+<script src="data.js"></script>
+<script src="dtc.js"></script>
+<script src="sim.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

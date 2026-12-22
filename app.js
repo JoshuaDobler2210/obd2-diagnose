@@ -211,7 +211,9 @@ async function op(label, fn, { adapter = true } = {}) {
 const need = () => { if (!S.diag) throw new Error('Erst verbinden (Tab „Start“).'); return S.diag; };
 
 /* ================= Fehlercodes ================= */
-const weakFor = code => WEAK.filter(w => w.brand === S.brand && w.codes.split(',').some(c => {
+// Nur Schwachstellen, die zum gewählten Modell passen (beim Citan keine anderen Mercedes-Motoren)
+const weakList = () => WEAK.filter(w => (w.vehicle ? w.vehicle === S.vehicle : w.brand === S.brand && S.vehicle !== 'mb-citan'));
+const weakFor = code => weakList().filter(w => w.codes.split(',').some(c => {
   const [a, b] = c.trim().split('–');
   return b ? code >= a && code <= b : code === a;
 }));
@@ -933,7 +935,7 @@ async function resetModule() {
 }
 
 function renderWeak() {
-  const items = WEAK.filter(w => w.brand === S.brand);
+  const items = weakList();
   $('weak').innerHTML = items.length ? items.map(w => `<details><summary>${esc(w.title)}${w.codes ? ` <span class="tag">${esc(w.codes)}</span>` : ''}</summary><p>${esc(w.text)}</p>
     ${w.url ? `<p><a href="${w.url}" target="_blank" rel="noopener">Quelle</a></p>` : ''}</details>`).join('') : '<p class="mut">Für diese Marke nichts hinterlegt.</p>';
 }

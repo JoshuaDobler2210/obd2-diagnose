@@ -166,17 +166,18 @@ const ODO = {
 
 // ---------- Bekannte Schwachstellen ----------
 const S = (brand, title, codes, text, url) => ({ brand, title, codes, text, url });
+const only = (vehicle, entry) => ({ ...entry, vehicle }); // gilt nur für dieses Modell
 const WEAK = [
-  S('vw', 'DSG 7-Gang trocken (DQ200)', 'P17BF, P189C', 'Druckspeicher bzw. Mechatronik; Ruckeln, Notlauf.', 'https://www.actronics-gmbh.de/neuigkeit/diagnosehilfe/vag-fehlercodes-p17bf-p189c'),
+  only('vw', S('vw', 'DSG 7-Gang trocken (DQ200)', 'P17BF, P189C', 'Druckspeicher bzw. Mechatronik; Ruckeln, Notlauf.', 'https://www.actronics-gmbh.de/neuigkeit/diagnosehilfe/vag-fehlercodes-p17bf-p189c')),
   S('vw', '2.0 TDI: Saugrohrklappen', 'P2015', 'Klappengestänge oder Sensor am Ansaugkrümmer.', 'https://www.motor-talk.de/forum/vw-tiguan-fehler-p2015-saugrohrklappe-t5252179.html'),
-  S('vw', '1.2/1.4 TSI (EA111): Steuerkette', 'P0016', 'Rasseln beim Kaltstart; nicht lange weiterfahren.', 'https://thecarlane.com/dtc-p0016-volkswagen/'),
-  S('vw', 'T6 2.0 TDI: AGR-Kühler', 'P0401, P0402, P046C', 'Kühlwasserverlust, Überhitzung; laut Werkstatt-Blogs ab ca. 80.000 km möglich.', 'https://www.autodoc.de/info/probleme-mit-dem-vw-t6'),
-  S('vw', 'T6 BiTDI (204 PS): Ölverbrauch', '', 'Ölstand oft prüfen; mehr als 1 l je 1.000 km gilt als auffällig.', 'https://kfz-dietrich.com/blog/vw-t6-t6-1-krankheiten-bitdi-dsg-adblue/'),
+  only('vw', S('vw', '1.2/1.4 TSI (EA111): Steuerkette', 'P0016', 'Rasseln beim Kaltstart; nicht lange weiterfahren.', 'https://thecarlane.com/dtc-p0016-volkswagen/')),
+  only('vw-t6', S('vw', 'T6 2.0 TDI: AGR-Kühler', 'P0401, P0402, P046C', 'Kühlwasserverlust, Überhitzung; laut Werkstatt-Blogs ab ca. 80.000 km möglich.', 'https://www.autodoc.de/info/probleme-mit-dem-vw-t6')),
+  only('vw-t6', S('vw', 'T6 BiTDI (204 PS): Ölverbrauch', '', 'Ölstand oft prüfen; mehr als 1 l je 1.000 km gilt als auffällig.', 'https://kfz-dietrich.com/blog/vw-t6-t6-1-krankheiten-bitdi-dsg-adblue/')),
   S('ford', '1.5 EcoBoost: Überhitzung/Kühlwassereintritt', 'P1299', 'Motor überhitzt, Kühlmittelverlust ohne sichtbares Leck.', 'https://blackoval.com/knowledge-base/ford/tsbs-recalls/1-5-ecoboost-coolant-intrusion'),
   S('ford', '1.0 EcoBoost: Zahnriemen im Ölbad', 'P0016', 'Nur freigegebenes Öl (WSS-M2C948-B) verwenden; Rückruf 23S64 prüfen.', 'https://ahschwarzautotechnik.de/ford-1-0-ecoboost-zahnriemen-oelbad/'),
   S('ford', 'PowerShift trocken', 'P0700', 'Ruckeln/Rupfen beim Anfahren (Kupplung).', 'https://en.wikipedia.org/wiki/Ford_PowerShift_transmission'),
   S('ford', 'P1000 ist kein Fehler', 'P1000', 'Heißt nur: Selbsttests noch nicht fertig (z. B. nach Löschen).', ''),
-  S('mercedes', 'Citan/Kangoo 1.5 CDI (OM607): Zahnriemen', '', 'Riss = Motorschaden. Angaben schwanken (Mercedes bis 200.000 km, Renault 120.000 km/6 Jahre) – Nachweis prüfen.', 'https://kfzpick.de/aktuelles/welches-auto-von-mercedes-hat-zahnriemen/'),
+  only('mb-citan', S('mercedes', 'Citan/Kangoo 1.5 CDI (OM607): Zahnriemen', '', 'Riss = Motorschaden. Angaben schwanken (Mercedes bis 200.000 km, Renault 120.000 km/6 Jahre) – Nachweis prüfen.', 'https://kfzpick.de/aktuelles/welches-auto-von-mercedes-hat-zahnriemen/')),
   S('mercedes', 'M271 Benziner: Steuerkette', 'P0016, P0017, P0341', 'Kettenrasseln; Magnetventil kann Öl in den Kabelbaum drücken.', 'https://kfz-dietrich.com/blog/mercedes-diagnose-m271-nockenwellenversteller-diagnose/'),
   S('mercedes', 'M272/M273: Ausgleichswellenrad', 'P0016, P0017', 'Verschleiß am Zahnrad, Steuerzeiten falsch.', 'https://kfz-dietrich.com/blog/mercedes-m272-m273-ausgleichswelle-kettenrad-p0016/'),
   S('mercedes', '7G-Tronic (722.9): Elektronikplatte', 'P0717, P2767, P2768', 'Drehzahlfühler auf der Steuerplatte; Notlauf.', 'https://www.transmissies.nl/foutcode-0717-0718-2767-2768-mercedes-7g-tronic/'),

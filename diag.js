@@ -304,6 +304,20 @@ class Diag {
     this.mode = null; this.current = null; this.forced = false;
   }
 
+  // Billige Nachbauten kennen oft nicht alle Befehle und antworten mit „?“. Dann geht nur ein Teil.
+  async adapterCheck() {
+    if (this.elm.proto < 6) return null;
+    const missing = async cmds => { const out = []; for (const c of cmds) if (!(await this.elm.at(c))) out.push('AT' + c); return out; };
+    try {
+      const modules = await missing(['CRA7E8', 'FCSH7E0', 'FCSD300000', 'FCSM1']);
+      const vw = await missing(['CAF0', 'CFC0']); // VW-eigenes Protokoll TP2.0
+      if (!(await this.elm.at('V1')) && !(await this.elm.at('PBC001'))) vw.push('ATV1');
+      return { modules, vw };
+    } finally {
+      for (const c of ['ATFCSM0', 'ATCRA', 'ATAR', 'ATCAF1', 'ATCFC1', 'ATV0']) await this.elm.send(c).catch(() => {});
+    }
+  }
+
   // ---------- Steuergeräte suchen und lesen ----------
   async probe(mod) {
     await this.isoMode(mod);

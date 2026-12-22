@@ -125,7 +125,7 @@ class Elm {
   constructor(transport, log = () => {}) {
     this.t = transport; this.log = log; this.buf = ''; this.wait = null; this.queue = Promise.resolve(); this.proto = 6;
     transport.onData = s => {
-      this.buf += s;
+      this.buf += s.replace(/\0/g, ''); // manche Adapter streuen Nullbytes ein
       if (this.wait && this.buf.includes('>')) { const w = this.wait; this.wait = null; w(this.buf.replace('>', '')); }
     };
   }

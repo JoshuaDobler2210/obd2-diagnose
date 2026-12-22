@@ -382,10 +382,10 @@ function simTransport(name = 't6', { delay = 0, version = 'ELM327 v1.5 (Simulato
     if (c === 'PBC001') { if (quirks.noPB) return '?'; s.pb = true; return 'OK'; }
     if (c === 'SPB') { if (!s.pb) return '?'; s.v1 = true; return 'OK'; }
     if ((m = c.match(/^SH([0-9A-F]{3}|[0-9A-F]{6})$/))) { s.sh = parseInt(m[1], 16); return 'OK'; }
-    if ((m = c.match(/^CRA([0-9A-F]{3})?$/))) { s.cf = m[1] ? parseInt(m[1], 16) : null; s.cm = m[1] ? 0x7FF : null; return 'OK'; }
+    if ((m = c.match(/^CRA([0-9A-F]{3})?$/))) { if (quirks.noCRA && m[1]) return '?'; s.cf = m[1] ? parseInt(m[1], 16) : null; s.cm = m[1] ? 0x7FF : null; return 'OK'; }
     if ((m = c.match(/^CF([0-9A-F]{3})$/))) { s.cf = parseInt(m[1], 16); return 'OK'; }
     if ((m = c.match(/^CM([0-9A-F]{3})$/))) { s.cm = parseInt(m[1], 16); return 'OK'; }
-    if ((m = c.match(/^FCSH([0-9A-F]{3})$/))) { s.fcsh = parseInt(m[1], 16); return 'OK'; }
+    if ((m = c.match(/^FCSH([0-9A-F]{3})$/))) { if (quirks.noCRA) return '?'; s.fcsh = parseInt(m[1], 16); return 'OK'; }
     if ((m = c.match(/^FCSD([0-9A-F]{6})$/))) { s.fcsd = m[1]; return 'OK'; }
     if ((m = c.match(/^FCSM([012])$/))) { if (m[1] === '1' && (s.fcsh == null || !s.fcsd)) return '?'; s.fcsm = +m[1]; return 'OK'; }
     return '?';

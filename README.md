@@ -13,7 +13,9 @@ Autos Einstellungen ändert – jede Änderung mit Sicherung zum Zurücksetzen. 
 3. Adapter in die OBD-Buchse (meist unter dem Lenkrad), Zündung an, Motor aus.
 4. „Adapter verbinden (Bluetooth)“. Den Adapter vorher nicht in den iPhone-Einstellungen koppeln.
 
-Android und PC: Chrome oder Edge. Am PC geht auch USB.
+Android und PC: Chrome oder Edge. Am PC geht auch USB, und ein Adapter mit klassischem Bluetooth (erst koppeln,
+dann „USB / COM“). Beim Verbinden prüft die App, ob der Adapter alle nötigen Befehle kennt („Adapter-Check“);
+billige Nachbauten können oft nur die Motor-Funktionen.
 
 ## Funktionen
 

@@ -311,6 +311,16 @@ test('Adapter ohne VW-TP2.0 meldet das verständlich', async () => {
   std(s.t);
 });
 
+test('Adapter-Check erkennt Nachbauten und stellt alles zurück', async () => {
+  const good = await setup('t6');
+  assert.deepStrictEqual(await good.diag.adapterCheck(), { modules: [], vw: [] });
+  std(good.t);
+  const clone = await setup('t6', { quirks: { noCRA: true, noV1: true, noPB: true } });
+  assert.deepStrictEqual(await clone.diag.adapterCheck(), { modules: ['ATCRA7E8', 'ATFCSH7E0', 'ATFCSM1'], vw: ['ATV1'] });
+  std(clone.t);
+  assert.strictEqual((await clone.elm.dtcs(3)).length > 0, true);
+});
+
 test('Sicherungen exportieren und wieder einlesen', () => {
   const a = new d.Journal(), b = new d.Journal();
   a.add({ type: 'coding', before: 1, after: 2 });

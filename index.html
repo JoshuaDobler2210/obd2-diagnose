@@ -115,6 +115,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <button data-do="disconnect" id="offBtn" hidden>Trennen</button>
     </div>
     <p class="tip" id="iosHint" hidden>Am iPhone kann Safari kein Bluetooth. Öffne diese Seite in der App <b>Bluefy</b> (App Store, kostenlos).</p>
+    <details>
+      <summary>Adapter taucht nicht in der Liste auf?</summary>
+      <p class="mut">Den Adapter <b>nicht</b> in den iPhone-Einstellungen koppeln. Fehlt er trotzdem, ist er kein Bluetooth-LE-Adapter. Am iPhone geht er dann nicht, am Windows-PC oder Mac in Chrome schon: dort in den Bluetooth-Einstellungen koppeln (PIN meist 1234 oder 0000), diese Seite öffnen und „USB / COM“ wählen.</p>
+    </details>
     <details id="demoBox">
       <summary>Ohne Adapter ausprobieren (Demo)</summary>
       <div class="row">

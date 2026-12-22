@@ -158,14 +158,20 @@ async function connect(make, label) {
     const found = decodeVin(S.vin);
     setVehicle((S.vin && store.getItem('veh-' + S.vin)) || found?.model || 'other');
     const volt = await elm.voltage().catch(() => null);
+    const can = await S.diag.adapterCheck().catch(() => null);
+    const limited = can && (can.modules.length || (S.brand === 'vw' && can.vw.length));
     const info = [
       ['FIN', S.vin || 'nicht gemeldet'], ['Erkannt', found?.brand ? `${BRAND_NAME[found.brand]}${found.year ? ', Baujahr ' + found.year : ''}` : 'unbekannt'],
       ['Antrieb', S.diesel ? 'Diesel' : 'Benzin'], ['Adapter', elm.info || '?'], ['Protokoll', PROTO[elm.proto] || elm.proto],
-      ['Spannung', volt ? fmt(volt) + ' V' : '–']
+      ['Spannung', volt ? fmt(volt) + ' V' : '–'],
+      ['Adapter-Check', !can ? (elm.proto < 6 ? 'nur Motor (kein CAN-Bus)' : 'nicht möglich')
+        : can.modules.length ? `⚠ Nur Motor sicher. Für andere Steuergeräte fehlen: ${can.modules.join(', ')}`
+          : S.brand === 'vw' && can.vw.length ? `⚠ VW-Komfortgeräte gehen nicht, es fehlen: ${can.vw.join(', ')}` : 'alle nötigen Befehle vorhanden']
     ];
     $('carInfo').innerHTML = info.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     say(`Verbunden${S.demo ? ' (DEMO)' : ''}. ${found?.brand ? BRAND_NAME[found.brand] + ' erkannt.' : ''}`, 'ok');
     if (elm.proto < 6) say('Älteres Protokoll: Standard-Funktionen gehen, Steuergeräte-Zugriff braucht CAN-Bus.', 'err');
+    else if (limited) say('Verbunden – aber dieser Adapter kann nicht alles. Siehe „Adapter-Check“.', 'err');
   }, { adapter: false });
   renderConn();
 }

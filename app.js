@@ -397,7 +397,7 @@ const pidValue = n => val('p' + n);
 const brandValue = pred => Object.entries(S.values).find(([k, v]) => k[0] === 'd' && pred(v))?.[1].value;
 
 async function liveToggle() {
-  if (S.liveOn) return stopLive();
+  if (S.liveOn) { await stopLive(); return say('Live-Daten gestoppt.'); }
   if (!S.elm) return say('Erst verbinden (Tab „Start“).', 'err');
   if (S.busy) return say(`Bitte warten – „${S.busy}“ läuft noch.`, 'err');
   S.liveOn = true; S.values = {}; S.tiles.clear(); if (S.trip) S.trip.last = Date.now(); $('values').innerHTML = '<p class="mut">Lese …</p>';

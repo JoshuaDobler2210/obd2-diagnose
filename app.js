@@ -386,7 +386,7 @@ async function autoCheck() {
   if (S.busy) return say(`Bitte warten – „${S.busy}“ läuft noch.`, 'err');
   const out = $('checkOut'), stops = S.stops, go = () => S.stops === stops; // STOPP beendet auch die folgenden Schritte
   S.check = null;
-  out.innerHTML = '<p class="mut">Läuft … etwa 1–2 Minuten. Zündung anlassen.</p>';
+  out.innerHTML = '<p class="mut">Läuft … das dauert ein paar Minuten. Zündung anlassen.</p>';
   let volt = null, coolant = null, rpm = null;
   // Batterie zuerst: nach zwei Minuten Zündung wäre die Spannung verfälscht
   const done = await op('Auto-Check', async () => {
@@ -547,7 +547,7 @@ function renderFound() {
   const car = VEHICLES.find(x => x[0] === S.vehicle)[1];
   $('dbInfo').textContent = !total ? 'Für diesen Fahrzeugtyp gibt es keine Wert-Datenbank. Die Standard-Werte gehen trotzdem.'
     : ids.length ? `${ids.length} Werte, die dein Auto beantwortet hat. ☆ legt sie ins Cockpit. Die Bedeutung stammt aus Daten von Freiwilligen, teils von verwandten Modellen – vergleiche ein paar mit dem Tacho.`
-      : `Die Datenbank kennt ${total} mögliche Werte für ${car}. Welche dein Auto beantwortet, zeigt die Prüfung: nur Lesen, etwa 1–2 Minuten, Zündung an.`;
+      : `Die Datenbank kennt ${total} mögliche Werte für ${car}. Welche dein Auto beantwortet, zeigt die Prüfung: nur Lesen, Zündung an, dauert ein paar Minuten.`;
   $('scanBtn').hidden = !total;
   $('refreshBtn').hidden = $('valSearch').hidden = !ids.length;
   const q = $('valSearch').value.trim().toLowerCase();

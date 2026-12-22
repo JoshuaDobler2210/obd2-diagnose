@@ -157,7 +157,7 @@ function t6() {
     tp: {
       0x03: kwp({ part: '7E0614517', system: 'ESP MK60EC1', coding: 0x0012AB, dtcs: [[283, 0x23]] }),
       0x08: kwp({ part: '7E0907040', system: 'Climatronic', coding: 0x000041 }),
-      0x09: kwp({ part: '7E0937089', system: 'BCM PQ35 H37', longCoding: unhex('10AA42860F2100418C20004700000000') }),
+      0x09: kwp({ part: '7E0937089', system: 'BCM PQ35 H37', longCoding: unhex('10AA42860F2100418C20004700000000'), shorts: { 3: 0, 4: 0, 6: 0 } }),
       0x15: kwp({ part: '7E0959655', system: 'Airbag VW8', coding: 0x003011 }),
       0x17: kwp({ part: '7E0920870', system: 'KOMBIINSTRUMENT', coding: 0x001501, shorts: { 2: 30, 40: 18234 } }),
       0x19: kwp({ part: '7H0907530', system: 'J533__Gateway', coding: 0x000006, login: 20103, protected: [13], longs: { 13: [0x00, 0x20, 0x00] }, quirks: { pending: [0x18] } }),
@@ -207,6 +207,30 @@ function citan() {
 
 const CARS = { t6, ford, citan };
 
+// ---------- Beispielwerte aus der Messwert-Datenbank (erfunden), damit die Demo die Wertsuche zeigt ----------
+const TARGET = { '°C': 72, V: 13.8, '%': 35, km: 1234, 'U/min': 820, 'km/h': 0, bar: 1.2, A: 4, Nm: 35, kPa: 101, l: 31, s: 120, h: 1500, mm: 3, ms: 2 };
+function demoValues(car) {
+  const data = typeof module !== 'undefined' ? require('./values-data.js') : window.VALUE_DATA;
+  const key = { t6: 'vw-t6', citan: 'citan', ford: 'ford' }[car.key];
+  (data?.sets[key] || []).forEach(([req, , svc, did, , , signals], n) => {
+    const mod = car.iso[req], id = parseInt(did, 16);
+    if (!mod) return;
+    const store = svc === '21' ? (mod.locals = mod.locals || {}) : (mod.dids = mod.dids || {});
+    const always = signals.some(sig => /^(Öltemperatur|Partikelfilter: Rußbeladung|Batteriespannung)$/.test(data.names[sig[0]]));
+    if (id in store || (n % 3 && !always)) return; // nicht jedes Auto liefert alles
+    const bytes = Array(Math.max(...signals.map(sig => Math.ceil((sig[3] + sig[4]) / 8)))).fill(0);
+    for (const [, , unit, bix, len, o] of signals) {
+      let raw = o.map || o.cv === 'offon' || o.cv === 'noyes' ? Number(Object.keys(o.map || { 0: 0 })[0]) || 0
+        : Math.round(((TARGET[data.units[unit]] ?? 1) - (o.a ?? 0)) * (o.d ?? 1) / (o.m ?? 1));
+      raw = Math.max(o.s ? -(2 ** (len - 1)) : 0, Math.min(2 ** (o.s ? len - 1 : len) - 1, raw));
+      if (raw < 0) raw += 2 ** len;
+      if (o.l) for (let i = 0; i < len / 8; i++) bytes[bix / 8 + i] = Math.floor(raw / 256 ** i) % 256;
+      else for (let i = 0; i < len; i++) if (Math.floor(raw / 2 ** (len - 1 - i)) % 2) bytes[(bix + i) >> 3] |= 0x80 >> ((bix + i) & 7);
+    }
+    store[id] = bytes;
+  });
+}
+
 // ---------- Standard-OBD ----------
 function obdValue(car, pid) {
   const o = car.obd, on = car.running, t = (Date.now() - car.t0) / 1000;
@@ -219,11 +243,12 @@ function obdValue(car, pid) {
     0x30: () => [o.cleared ? 2 : 40], 0x31: () => u16(o.cleared ? 12 : 4200), 0x42: () => u16(Math.round(car.voltage() * 1000)),
     0x46: () => [52], 0x49: () => [on ? 60 : 0], 0x4D: () => u16(o.mil ? 310 : 0), 0x4E: () => u16(o.cleared ? 45 : 20000),
     0x5C: () => [124], 0x5E: () => u16(Math.round((on ? 0.8 + speed * 0.065 : 0) * 20)),
+    0x33: () => [100], 0x59: () => u16(on ? 3200 : 0), 0x62: () => [125 + (on ? 20 + Math.round(speed / 3) : 0)], 0x63: () => u16(320),
     0xA6: () => u32(o.km * 10)
   };
   return v[pid] ? v[pid]() : null;
 }
-const PID_LIST = [0x01, 0x04, 0x05, 0x0B, 0x0C, 0x0D, 0x0F, 0x10, 0x11, 0x1F, 0x21, 0x2F, 0x30, 0x31, 0x42, 0x46, 0x49, 0x4D, 0x4E, 0x5C, 0x5E, 0xA6];
+const PID_LIST = [0x01, 0x04, 0x05, 0x0B, 0x0C, 0x0D, 0x0F, 0x10, 0x11, 0x1F, 0x21, 0x2F, 0x30, 0x31, 0x33, 0x42, 0x46, 0x49, 0x4D, 0x4E, 0x59, 0x5C, 0x5E, 0x62, 0x63, 0xA6];
 function bitmap(base, ids) {
   const out = [0, 0, 0, 0];
   for (let i = 1; i <= 32; i++) if (ids.includes(base + i) || (i === 32 && ids.some(x => x > base + 32))) out[(i - 1) >> 3] |= 0x80 >> ((i - 1) & 7);
@@ -320,6 +345,7 @@ function simTransport(name = 't6', { delay = 0, version = 'ELM327 v1.5 (Simulato
   const car = typeof name === 'string' ? CARS[name]() : name;
   car.t0 = Date.now();
   car.running = !!car.running;
+  demoValues(car);
   car.crank = () => { car.cranked = Date.now(); };
   car.voltage = () => {
     const dt = car.cranked ? Date.now() - car.cranked : Infinity;

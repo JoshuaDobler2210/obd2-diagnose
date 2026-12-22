@@ -25,6 +25,7 @@ const S = {
   vin: '', vehicle: 'other', brand: 'other', diesel: false,
   busy: null, liveOn: false, livePromise: null, values: {}, tiles: new Map(),
   modules: [], report: [], explore: null, rows: [], recording: false, trip: null, accel: null, regen: false, said: {}, voice: false,
+  catalog: [], sig: new Map(), found: new Map(), pins: [], alarms: {}, history: {}, valKey: null, chart: null, audio: null, ready: null, check: null, stops: 0,
   log: [], raw: []
 };
 
@@ -150,7 +151,7 @@ async function connect(make, label) {
     if (S.demo) { S.demo.running = $('demoRun').checked; S.journal = new Journal(); } // Demo speichert nichts
     S.diag = new Diag(elm, { say, journal: S.journal });
     S.vin = ''; S.diesel = false; S.values = {}; S.trip = null; S.modules = []; S.report = []; S.regen = S.cold = false; S.said = {}; S.rows = []; S.explore = null;
-    S.tiles.clear(); $('values').innerHTML = '<p class="mut">Noch keine Werte.</p>'; $('coachGrid').innerHTML = $('measure').innerHTML = $('usedOut').innerHTML = $('expOut').innerHTML = $('conOut').textContent = '';
+    S.history = {}; S.ready = S.check = null; $('checkOut').innerHTML = ''; $('coachGrid').innerHTML = $('measure').innerHTML = $('usedOut').innerHTML = $('expOut').innerHTML = $('conOut').textContent = '';
     $('quick').innerHTML = $('modules').innerHTML = '';
     try { S.vin = parseVin(await elm.request('0902', 10000), elm.proto); } catch (e) { say(e.message); }
     try { const r = await elm.pid(1); if (r.length) S.diesel = parseReadiness(r[0]).diesel; } catch (e) { say(e.message); }
@@ -183,6 +184,7 @@ function setVehicle(v) {
   S.brand = VEHICLES.find(x => x[0] === S.vehicle)[2];
   $('vehicle').value = S.vehicle;
   S.modules = []; $('modules').innerHTML = '';
+  loadValues();
   renderCatalog(); renderT6(); renderSelects(); renderWeak(); renderService();
 }
 
@@ -268,7 +270,7 @@ function redrawModules() {
 }
 
 async function quickRead() {
-  await op('Schnell auslesen', async () => {
+  return op('Schnell auslesen', async () => {
     $('quick').innerHTML = '<div class="card">Lese …</div>';
     const elm = S.elm;
     let stored, pending;
@@ -279,6 +281,7 @@ async function quickRead() {
     const freeze = await soft(() => elm.freeze());
     const ready = await soft(async () => { const r = await elm.pid(1); return r.length ? parseReadiness(r[0]) : null; });
     const monitors = await soft(() => elm.mode6()) || [];
+    S.ready = ready;
     const byCode = new Map(); // ein Code erscheint einmal, mit allen Zuständen
     for (const [codes, kind] of [[stored, 'gespeichert'], [pending, 'vorläufig'], [permanent, 'permanent']])
       for (const c of codes) byCode.set(c, [...(byCode.get(c) || []), kind]);
@@ -307,7 +310,7 @@ async function quickRead() {
 }
 
 async function scanModules(deep) {
-  await op(deep ? 'Tiefensuche' : 'Alle Steuergeräte', async () => {
+  return op(deep ? 'Tiefensuche' : 'Alle Steuergeräte', async () => {
     const diag = need(), listM = moduleList(S.vehicle, S.brand);
     S.modules = []; $('modules').innerHTML = '';
     await diag.run(async () => {
@@ -359,6 +362,7 @@ async function shareFile(name, content, type = 'application/json') {
 
 async function shareReport() {
   const lines = [`OBD2-Bericht ${new Date().toLocaleString('de-DE')}`, `Fahrzeug: ${VEHICLES.find(x => x[0] === S.vehicle)[1]}${S.vin ? ' · FIN ' + S.vin : ''}`, ''];
+  if (S.check) lines.push(`Auto-Check: ${S.check.label}`, ...S.check.finds.map(l => '  ' + l), '');
   if (S.report.length) lines.push('Motor & Abgas:', ...S.report.map(l => '  ' + l), '');
   for (const m of S.modules) {
     lines.push(`${m.mod.name}${m.ident.part ? ' (' + m.ident.part + ')' : ''}: ${m.error ? m.error : m.dtcs.length ? '' : 'keine Fehler'}`);
@@ -376,23 +380,281 @@ function lookup() {
   $('hits').innerHTML = keys.map(k => codeCard(k)).join('') || '<p class="mut">Nichts gefunden.</p>';
 }
 
+/* ---------- Auto-Check ---------- */
+async function autoCheck() {
+  if (!S.elm) return say('Erst verbinden (Tab „Start“).', 'err');
+  if (S.busy) return say(`Bitte warten – „${S.busy}“ läuft noch.`, 'err');
+  const out = $('checkOut'), stops = S.stops, go = () => S.stops === stops; // STOPP beendet auch die folgenden Schritte
+  S.check = null;
+  out.innerHTML = '<p class="mut">Läuft … etwa 1–2 Minuten. Zündung anlassen.</p>';
+  let volt = null, coolant = null, rpm = null;
+  // Batterie zuerst: nach zwei Minuten Zündung wäre die Spannung verfälscht
+  const done = await op('Auto-Check', async () => {
+    const elm = S.elm;
+    const get = async n => { if (!elm.supported.has(n)) return null; const d = (await elm.pid(n))[0]; return d ? PIDS[n][2](d) : null; };
+    volt = await elm.voltage(); rpm = await get(0x0C); coolant = await get(0x05);
+  }) && go() && await quickRead() && go() && (S.elm.proto < 6 || await scanModules(false)) && go(); // ohne CAN nur Motor
+  if (!done) { out.innerHTML = '<p class="s3"><b>Nicht vollständig durchgelaufen – kein Ergebnis.</b> Zündung an? Bitte erneut starten.</p>'; return; }
+  const finds = [], add = (level, text) => finds.push([level, text]);
+  if (S.ready?.mil) add(3, 'Die Motorleuchte ist an.');
+  for (const line of S.report) add(2, line);
+  const listed = new Set(S.report.map(l => l.split(' ')[0]));
+  for (const m of S.modules) {
+    if (m.error) { add(2, `${m.mod.name}: nicht lesbar.`); continue; }
+    const safety = !m.mod.unknown && isSafetyModule(m.mod);
+    const codes = moduleCodes(m).map(c => c.code).filter(c => safety || !listed.has(c)); // nichts doppelt
+    if (codes.length) add(safety ? 3 : 2, `${m.mod.name}: ${codes.length} Fehler (${codes.join(', ')})`);
+  }
+  if (!S.modules.length) add(1, 'Kein Steuergerät einzeln erreicht – Airbag, ABS und Co. sind NICHT geprüft.');
+  const open = S.ready?.list.filter(x => !x[1]).length;
+  if (open) add(2, `${open} HU-Selbsttest(s) noch nicht abgeschlossen.`);
+  if (coolant >= 110) add(3, `Kühlmittel sehr heiß: ${fmt(coolant, 0)} °C.`);
+  if (volt != null && rpm > 400) {
+    if (volt < 12.5) add(2, `Bordspannung bei laufendem Motor nur ${fmt(volt)} V – Ladung prüfen (mit Start-Stopp regelt das Auto zeitweise herunter).`);
+    else if (volt > 15.5) add(3, `Ladespannung zu hoch: ${fmt(volt)} V.`);
+  } else if (volt != null && volt < 12) add(volt < 11.6 ? 3 : 2, `Batterie schwach: ${fmt(volt)} V.`);
+  const level = Math.max(1, ...finds.map(f => f[0]));
+  const [icon, label] = { 1: ['✓', S.modules.length ? 'Keine Auffälligkeiten' : 'Motor & Abgas unauffällig'], 2: ['!', 'Bald prüfen'], 3: ['✕', 'Sofort prüfen'] }[level];
+  S.check = { label, finds: finds.sort((a, b) => b[0] - a[0]).map(f => f[1]) };
+  out.innerHTML = `<div class="verdict"><span class="dot l${level}" aria-hidden="true">${icon}</span>${label}</div>
+    ${finds.length ? list('ul', S.check.finds) : ''}
+    <p class="mut">${volt != null ? `Bordspannung ${fmt(volt)} V · ` : ''}${coolant != null ? `Kühlmittel ${fmt(coolant, 0)} °C · ` : ''}${S.modules.length} Steuergeräte geprüft. Ein Hinweis, kein Ersatz für die Werkstatt.</p>
+    <div class="row"><button data-do="goErrors">Details ansehen</button><button data-do="share">Bericht teilen</button></div>`;
+  say(`Auto-Check: ${label}.`, level > 1 ? 'err' : 'ok');
+}
+
 /* ================= Live ================= */
 const FAST = [0x0C, 0x0D, 0x5E, 0x10, 0x04];
-function tile(key, name, unit, value) {
+/* ---------- Werte: Cockpit, Messwerte, Detailansicht ---------- */
+const COMPUTED = {
+  'c:boost': { name: 'Ladedruck', unit: 'bar', src: 'Berechnet: Saugrohrdruck minus Luftdruck', needs: [0x0B, 0x33] },
+  'c:ps': { name: 'Motorleistung (ca.)', unit: 'PS', src: 'Berechnet aus dem Drehmoment des Motorsteuergeräts und der Drehzahl', needs: [0x62, 0x63] },
+  'c:nm': { name: 'Drehmoment (ca.)', unit: 'Nm', src: 'Anteil × Referenzdrehmoment laut Motorsteuergerät', needs: [0x62, 0x63] }
+};
+const brandKey = item => `d${item.mod.req}-${item.did}-${item.name}`;
+const fmtValue = v => (typeof v === 'number' ? fmt(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2) : v ?? '–');
+function meta(key) {
+  if (key[0] === 'p') { const p = PIDS[+key.slice(1)]; return p && { name: p[0], unit: p[1], src: 'Standard-OBD (bei allen Marken gleich)' }; }
+  if (key[0] === 'c') return COMPUTED[key];
+  if (key[0] === 'v') {
+    const x = S.sig.get(key.slice(1));
+    return x && { name: x.s.name, unit: x.s.unit, src: `Datenbank OBDb · ${x.c.mod.name} ${x.c.mod.req.toString(16).toUpperCase()} · Kennung ${x.c.id.split('-')[1].slice(2)}` };
+  }
+  const item = (LIVE[carKey()] || []).find(x => brandKey(x) === key);
+  return item && { name: item.name, unit: item.unit, src: 'Herstellerwert' };
+}
+const currentValue = key => S.values[key]?.value ?? (key[0] === 'v' ? S.found.get(key.slice(1)) : null);
+function alarmHit(key, v) {
+  const a = S.alarms[key];
+  if (!a || typeof v !== 'number') return '';
+  return a.hi != null && v > a.hi ? `über ${fmtValue(a.hi)}` : a.lo != null && v < a.lo ? `unter ${fmtValue(a.lo)}` : '';
+}
+function sparkPath(h) {
+  if (!h || h.length < 2) return '';
+  const pts = h.slice(-60).map(p => p[1]);
+  let lo = Math.min(...pts), hi = Math.max(...pts);
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  return pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1) * 100).toFixed(1)},${(28 - (v - lo) / (hi - lo) * 26).toFixed(1)}`).join('');
+}
+function makeTile(key, pinned) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'val'; el.dataset.do = 'val'; el.dataset.key = key;
+  el.innerHTML = '<span></span><b>–</b><small></small>' + (pinned ? '<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path/></svg>' : '');
+  return el;
+}
+function updateTile(key) {
   let el = S.tiles.get(key);
   if (!el) {
-    if (!S.tiles.size) $('values').innerHTML = '';
-    el = document.createElement('div');
-    el.className = 'val';
-    el.innerHTML = `<span>${esc(name)}</span><b></b><small>${esc(unit)}</small>`;
-    $('values').appendChild(el);
-    S.tiles.set(key, el);
+    if (S.pins.includes(key) || key[0] === 'v') return; // Datenbankwerte stehen unten in der Liste
+    if (!$('values').querySelector('.val')) $('values').innerHTML = '';
+    el = makeTile(key, false); $('values').appendChild(el); S.tiles.set(key, el);
   }
-  el.querySelector('b').textContent = fmt(value);
+  const x = S.values[key], m = meta(key) || x, v = currentValue(key), hit = alarmHit(key, v);
+  if (!m) return;
+  el.querySelector('span').textContent = (hit ? '⚠ ' : '') + m.name;
+  el.querySelector('b').textContent = fmtValue(v);
+  el.querySelector('small').textContent = x?.unit ?? m.unit;
+  el.classList.toggle('alarm', !!hit);
+  el.querySelector('.spark path')?.setAttribute('d', sparkPath(S.history[key]));
+}
+function redrawValues() {
+  S.tiles.clear(); $('cockpit').innerHTML = ''; $('values').innerHTML = '<p class="mut">Noch keine Werte.</p>';
+  for (const key of S.pins) {
+    if (!meta(key)) continue;
+    const el = makeTile(key, true); $('cockpit').appendChild(el); S.tiles.set(key, el); updateTile(key);
+  }
+  for (const key of Object.keys(S.values)) if (!S.pins.includes(key)) updateTile(key);
+  $('cockpitHint').hidden = !!$('cockpit').children.length;
 }
 function setValue(key, name, unit, value) {
   S.values[key] = { name, unit, value };
-  tile(key, name, unit, value);
+  if (typeof value === 'number') {
+    const h = S.history[key] || (S.history[key] = []);
+    h.push([Date.now(), value]); if (h.length > 600) h.shift();
+  }
+  updateTile(key);
+  if (S.valKey === key) renderDialog();
+}
+
+const load = (key, fallback) => { try { return JSON.parse(store.getItem(key)) ?? fallback; } catch { return fallback; } };
+function loadValues() {
+  const set = VALUES.setKey(S.vehicle, S.brand);
+  S.catalog = set ? VALUES.commands(set) : [];
+  S.sig = new Map(S.catalog.flatMap(c => c.signals.map(x => [x.id, { s: x, c }])));
+  S.found = new Map(load('found-' + (S.vin || S.vehicle), []).filter(id => S.sig.has(id)).map(id => [id, null]));
+  S.pins = load('pins-' + S.vehicle, []); S.alarms = load('alarms-' + S.vehicle, {});
+  S.values = {}; S.history = {};
+  $('valSearch').value = '';
+  redrawValues(); renderFound();
+}
+function togglePin(key) {
+  const i = S.pins.indexOf(key);
+  if (i >= 0) S.pins.splice(i, 1); else S.pins.push(key);
+  store.setItem('pins-' + S.vehicle, JSON.stringify(S.pins));
+  redrawValues(); renderFound();
+  if (S.valKey === key) renderDialog();
+}
+const PRESETS = {
+  temp: /temperatur|kühlmittel|ansaugluft/i, // nur Werte in °C
+  dpf: /ruß|partikel|regeneration|abgastemp|asche/i,
+  batt: /batterie|bordspannung|lichtmaschine|generator/i,
+  gear: /getriebe|kupplung|eingelegter gang|^gang$/i,
+  power: /^(motorleistung \(ca|drehmoment \(ca|ladedruck$)/i
+};
+function preset(which) {
+  if (which === 'none') { S.pins = []; store.setItem('pins-' + S.vehicle, '[]'); redrawValues(); renderFound(); return; }
+  const have = n => S.elm?.supported.has(n);
+  const candidates = [ // nur, was nachweislich antwortet
+    ...Object.keys(COMPUTED).filter(k => COMPUTED[k].needs.every(have)),
+    ...Object.keys(S.values).filter(k => k[0] === 'd'),
+    ...[...(S.elm?.supported || [])].filter(n => PIDS[n] && PIDS[n][3] !== false).map(n => 'p' + n),
+    ...[...S.found.keys()].map(id => 'v' + id)
+  ];
+  const names = new Set(S.pins.map(k => meta(k)?.name));
+  let added = 0;
+  for (const key of candidates) {
+    const { name, unit } = meta(key) || {};
+    if (added >= 6 || !name || names.has(name) || !PRESETS[which].test(name) || (which === 'temp' && unit !== '°C')) continue;
+    names.add(name); S.pins.push(key); added++;
+  }
+  store.setItem('pins-' + S.vehicle, JSON.stringify(S.pins));
+  redrawValues(); renderFound();
+  say(added ? `${added} Werte ins Cockpit gelegt.` : S.elm ? 'Nichts Passendes – erst „Prüfen, was mein Auto liefert“ drücken.' : 'Erst verbinden (Tab „Start“).', added ? 'ok' : 'err');
+}
+
+function renderFound() {
+  const total = S.catalog.reduce((n, c) => n + c.signals.length, 0), ids = [...S.found.keys()];
+  const car = VEHICLES.find(x => x[0] === S.vehicle)[1];
+  $('dbInfo').textContent = !total ? 'Für diesen Fahrzeugtyp gibt es keine Wert-Datenbank. Die Standard-Werte gehen trotzdem.'
+    : ids.length ? `${ids.length} Werte, die dein Auto beantwortet hat. ☆ legt sie ins Cockpit. Die Bedeutung stammt aus Daten von Freiwilligen, teils von verwandten Modellen – vergleiche ein paar mit dem Tacho.`
+      : `Die Datenbank kennt ${total} mögliche Werte für ${car}. Welche dein Auto beantwortet, zeigt die Prüfung: nur Lesen, etwa 1–2 Minuten, Zündung an.`;
+  $('scanBtn').hidden = !total;
+  $('refreshBtn').hidden = $('valSearch').hidden = !ids.length;
+  const q = $('valSearch').value.trim().toLowerCase();
+  const items = ids.map(id => S.sig.get(id).s).filter(x => !q || x.name.toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  const row = x => {
+    const key = 'v' + x.id, pinned = S.pins.includes(key);
+    return `<div class="vrow"><button type="button" class="open" data-do="val" data-key="${key}"><span>${esc(x.name)}</span><b>${esc(fmtValue(currentValue(key)))} ${esc(x.unit)}</b></button>
+      <button type="button" class="star" data-do="pin" data-key="${key}" aria-label="Cockpit" aria-pressed="${pinned}">${pinned ? '★' : '☆'}</button></div>`;
+  };
+  if (q) { $('found').innerHTML = items.slice(0, 80).map(row).join('') || '<p class="mut">Nichts gefunden.</p>'; return; }
+  const open = new Set([...$('found').querySelectorAll('details[open]')].map(x => x.dataset.cat));
+  const groups = new Map();
+  for (const x of items) groups.set(x.cat, [...(groups.get(x.cat) || []), x]);
+  $('found').innerHTML = [...groups].sort((a, b) => a[0].localeCompare(b[0], 'de')).map(([cat, rows]) =>
+    `<details data-cat="${esc(cat)}"${open.has(cat) ? ' open' : ''}><summary>${esc(cat)} <span class="tag">${rows.length}</span></summary>${rows.map(row).join('')}</details>`).join('');
+}
+
+async function scanValues(onlyFound) {
+  await op(onlyFound ? 'Aktualisiere Werte' : 'Prüfe Werte', async () => {
+    const diag = need();
+    if (S.elm.proto < 6) throw new Error('Dafür braucht es den CAN-Bus.');
+    const cmds = onlyFound ? [...new Set([...S.found.keys()].map(id => S.sig.get(id).c))] : S.catalog;
+    if (!cmds.length) throw new Error('Für diesen Fahrzeugtyp gibt es keine Wert-Datenbank.');
+    const found = new Map();
+    let complete = false;
+    try {
+      await diag.run(() => diag.readValues(cmds, (c, data) => {
+        for (const x of c.signals) { const v = VALUES.decode(x, data); if (v != null) found.set(x.id, v); }
+      }, (i, n) => { if (i % 5 === 1) $('dbInfo').textContent = $('activity').textContent = `Prüfe … ${i} von ${n}, ${found.size} Werte gefunden`; }));
+      complete = true;
+    } finally { // auch nach STOPP bleibt, was schon gelesen ist
+      if (onlyFound || !complete) for (const [id, v] of found) S.found.set(id, v);
+      else S.found = found;
+      if (!S.demo) store.setItem('found-' + (S.vin || S.vehicle), JSON.stringify([...S.found.keys()]));
+      redrawValues(); renderFound();
+    }
+    say(found.size ? `Fertig: ${found.size} Werte.` : 'Kein Wert beantwortet. Zündung an? Fahrzeugtyp richtig?', found.size ? 'ok' : 'err');
+  });
+}
+
+function drawChart(h, alarm) {
+  const W = 320, H = 140, L = 46, R = 8, T = 10, B = 18;
+  const t0 = h[0][0], t1 = h[h.length - 1][0], refs = [alarm.hi, alarm.lo].filter(v => v != null);
+  let lo = Math.min(...h.map(p => p[1]), ...refs), hi = Math.max(...h.map(p => p[1]), ...refs);
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  const x = t => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const line = (cls, v) => `<line class="${cls}" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>`;
+  const last = h[h.length - 1];
+  $('valChart').innerHTML = [hi, (hi + lo) / 2, lo].map(v => `${line('grid-line', v)}<text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmtValue(v)}</text>`).join('')
+    + `<path class="line" d="${h.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('')}"/>`
+    + refs.map(v => `${line('ref', v)}<text x="${W - R}" y="${(y(v) - 3).toFixed(1)}" text-anchor="end">Warnung ${fmtValue(v)}</text>`).join('')
+    + `<circle r="4" cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}"/><text x="${L}" y="${H - 4}">vor ${Math.round((t1 - t0) / 1000)} s</text><text x="${W - R}" y="${H - 4}" text-anchor="end">jetzt</text>
+      <line class="grid-line" id="cross" x1="-9" x2="-9" y1="${T}" y2="${H - B}"/><text id="crossText" x="${W / 2}" y="${H - 4}" text-anchor="middle"></text>`;
+  S.chart = { h, x, t1, W };
+}
+function chartHover(e) {
+  const c = S.chart, box = $('valChart').getBoundingClientRect();
+  if (!c || !box.width || !$('cross')) return;
+  const px = (e.clientX - box.left) / box.width * c.W;
+  const p = c.h.reduce((best, q) => (Math.abs(c.x(q[0]) - px) < Math.abs(c.x(best[0]) - px) ? q : best));
+  $('cross').setAttribute('x1', c.x(p[0])); $('cross').setAttribute('x2', c.x(p[0]));
+  $('crossText').textContent = `${fmtValue(p[1])} · vor ${Math.round((c.t1 - p[0]) / 1000)} s`;
+}
+function renderDialog() {
+  const key = S.valKey, m = key && meta(key);
+  if (!m) return;
+  const v = currentValue(key), h = S.history[key] || [], nums = h.map(p => p[1]);
+  $('valName').textContent = m.name;
+  $('valNow').textContent = fmtValue(v);
+  $('valUnit').textContent = m.unit;
+  $('valSrc').textContent = m.src;
+  $('valPin').textContent = S.pins.includes(key) ? '★ Aus dem Cockpit' : '☆ Ins Cockpit';
+  $('valPin').dataset.key = key;
+  $('valAlarm').hidden = typeof v === 'string';
+  $('valRange').textContent = nums.length > 1 ? `Kleinster Wert ${fmtValue(Math.min(...nums))} · größter ${fmtValue(Math.max(...nums))}`
+    : S.liveOn ? 'Verlauf baut sich auf …' : 'Verlauf erscheint, wenn „Live“ läuft.';
+  $('valChart').toggleAttribute('hidden', nums.length < 2);
+  if (nums.length > 1) drawChart(h, S.alarms[key] || {});
+}
+function openValue(key) {
+  if (!meta(key)) return;
+  S.valKey = key;
+  const a = S.alarms[key] || {};
+  $('valHi').value = a.hi ?? ''; $('valLo').value = a.lo ?? '';
+  renderDialog();
+  $('valDlg').showModal();
+}
+function closeValue() {
+  const key = S.valKey;
+  if (!key) return;
+  const num = id => { const t = $(id).value.trim().replace(',', '.'); return t && Number.isFinite(+t) ? +t : null; };
+  const hi = num('valHi'), lo = num('valLo');
+  if (hi != null || lo != null) { S.alarms[key] = { hi, lo }; unlockAudio(); } else delete S.alarms[key];
+  store.setItem('alarms-' + S.vehicle, JSON.stringify(S.alarms));
+  S.valKey = null;
+  redrawValues(); renderFound();
+}
+function unlockAudio() { // Töne erlaubt das Handy nur nach einem Fingertipp
+  try { S.audio = S.audio || new (window.AudioContext || window.webkitAudioContext)(); S.audio.resume(); } catch { /* ohne Ton */ }
+}
+function beep() {
+  if (!S.audio || Date.now() - (S.said.beep || 0) < 10000) return;
+  S.said.beep = Date.now();
+  const tone = S.audio.createOscillator(), gain = S.audio.createGain();
+  tone.frequency.value = 880; gain.gain.value = 0.2;
+  tone.connect(gain).connect(S.audio.destination);
+  tone.start(); tone.stop(S.audio.currentTime + 0.4);
 }
 const val = key => S.values[key]?.value;
 const pidValue = n => val('p' + n);
@@ -403,7 +665,8 @@ async function liveToggle() {
   if (S.liveOn) { await stopLive(); return say('Live-Daten gestoppt.'); }
   if (!S.elm) return say('Erst verbinden (Tab „Start“).', 'err');
   if (S.busy) return say(`Bitte warten – „${S.busy}“ läuft noch.`, 'err');
-  S.liveOn = true; S.values = {}; S.tiles.clear(); if (S.trip) S.trip.last = Date.now(); $('values').innerHTML = '<p class="mut">Lese …</p>';
+  S.liveOn = true; S.values = {}; redrawValues(); if (S.trip) S.trip.last = Date.now(); $('values').innerHTML = '<p class="mut">Lese …</p>';
+  if (Object.keys(S.alarms).length) unlockAudio();
   $('liveBtn').textContent = 'Live stoppen'; setBusy(false); say('Live-Daten laufen.');
   navigator.wakeLock?.request('screen').then(w => { S.wake = w; }).catch(() => {});
   S.livePromise = liveLoop()
@@ -418,12 +681,17 @@ async function stopLive() {
 async function liveLoop() {
   const elm = S.elm, diag = S.diag;
   const std = Object.keys(PIDS).map(Number).filter(n => PIDS[n][3] !== false && elm.supported.has(n));
-  const fast = FAST.filter(n => std.includes(n)), slow = std.filter(n => !fast.includes(n));
+  let refTorque = null; // ändert sich nicht: einmal lesen
+  if (elm.supported.has(0x62) && elm.supported.has(0x63)) { const d = (await elm.pid(0x63))[0]; if (d) refTorque = PIDS[0x63][2](d); }
   let brand = (LIVE[carKey()] || []).filter(x => !x.diesel || S.diesel).slice().sort((a, b) => a.mod.req - b.mod.req);
   if (elm.proto < 6) brand = [];
   let slowAt = 0, cycle = 0, probed = false;
   while (S.liveOn && S.elm === elm) {
     if (S.accel) { await accelStep(elm); continue; }
+    // Was im Cockpit liegt, eine Warnung hat oder gerade offen ist, wird jedes Mal gelesen
+    const watched = new Set([...S.pins, ...Object.keys(S.alarms), S.valKey].filter(Boolean));
+    const needed = new Set([...watched].flatMap(k => (k[0] === 'p' ? [+k.slice(1)] : COMPUTED[k]?.needs || [])));
+    const fast = std.filter(n => FAST.includes(n) || needed.has(n)), slow = std.filter(n => !fast.includes(n));
     const batch = [...fast, ...slow.slice(slowAt, slowAt + 3)];
     slowAt = slowAt + 3 >= slow.length ? 0 : slowAt + 3;
     for (const n of batch) {
@@ -431,9 +699,16 @@ async function liveLoop() {
       const d = (await elm.pid(n))[0];
       if (d) setValue('p' + n, PIDS[n][0], PIDS[n][1], PIDS[n][2](d));
     }
-    if (brand.length && cycle % 5 === 0) {
+    computed(refTorque);
+    const wanted = elm.proto < 6 ? [] : [...watched].filter(k => k[0] === 'v').map(k => S.sig.get(k.slice(1))).filter(Boolean);
+    const readDb = wanted.length && cycle % 3 === 0, readBrand = brand.length && cycle % 5 === 0;
+    if (readDb || readBrand) {
       const alive = [], seen = new Map(); // gleiche Kennung nur einmal abfragen
-      await diag.run(async () => {
+      await diag.run(async () => { // ein Durchgang: das Umstellen des Adapters kostet Zeit
+        if (readDb) await diag.readValues([...new Set(wanted.map(x => x.c))], (c, data) => {
+          for (const x of c.signals) if (watched.has('v' + x.id)) { const v = VALUES.decode(x, data); if (v != null) setValue('v' + x.id, x.name, x.unit, v); }
+        });
+        if (!readBrand) return;
         for (const item of brand) {
           if (!S.liveOn) return;
           try {
@@ -448,12 +723,22 @@ async function liveLoop() {
           } catch (e) { if (e instanceof Aborted) throw e; if (probed) alive.push(item); }
         }
       });
-      if (!probed && S.liveOn) { brand = alive; probed = true; }
+      if (readBrand && !probed && S.liveOn) { brand = alive; probed = true; }
     }
-    if (!std.length && !brand.length) { $('values').innerHTML = '<p>Keine Live-Werte verfügbar.</p>'; return; }
+    if (!std.length && !brand.length && !wanted.length) { $('values').innerHTML = '<p>Keine Live-Werte verfügbar.</p>'; return; }
     coach(); watch(); record(); hudUpdate();
     cycle++;
     await sleep(60);
+  }
+}
+
+function computed(refTorque) {
+  const map = pidValue(0x0B), baro = pidValue(0x33), torque = pidValue(0x62), rpm = pidValue(0x0C);
+  if (map != null && baro != null) setValue('c:boost', COMPUTED['c:boost'].name, 'bar', Math.round(map - baro) / 100);
+  if (torque != null && refTorque && rpm != null) {
+    const nm = Math.max(0, torque) / 100 * refTorque;
+    setValue('c:nm', COMPUTED['c:nm'].name, 'Nm', Math.round(nm));
+    setValue('c:ps', COMPUTED['c:ps'].name, 'PS', Math.round(nm * rpm / 9549 * 1.35962));
   }
 }
 
@@ -518,6 +803,12 @@ function watch() {
   }
   const idle = S.trip?.idleNow || 0;
   if (idle > 60) speak('idle', 'Der Motor läuft seit einer Minute im Stand.', 300000);
+  for (const key of Object.keys(S.alarms)) { // eigene Warnschwellen
+    const v = S.values[key]?.value, hit = alarmHit(key, v), m = hit && meta(key);
+    if (!m) continue;
+    warn.push(`${esc(m.name)}: ${fmtValue(v)} ${esc(m.unit)} (${hit})`);
+    speak('al' + key, `Achtung: ${m.name} ${hit}.`); beep();
+  }
   $('banner').innerHTML = warn.map(w => `<div class="banner">${w}</div>`).join('');
 }
 function voiceToggle() {
@@ -535,9 +826,11 @@ function hudUpdate() {
   $('hudRpm').textContent = pidValue(0x0C) != null ? fmt(pidValue(0x0C), 0) + ' U/min' : '';
   const t = brandValue(v => v.oil) ?? pidValue(0x5C) ?? pidValue(0x05);
   $('hudTemp').textContent = t != null ? fmt(t, 0) + ' °C' : '';
+  $('hudPins').innerHTML = S.pins.slice(0, 2).filter(meta).map(k => `<div>${esc(meta(k).name)}: ${esc(fmtValue(currentValue(k)))} ${esc(meta(k).unit)}</div>`).join('');
 }
 function hudToggle() {
   $('hudview').hidden = !$('hudview').hidden;
+  hudUpdate();
   if (!$('hudview').hidden && !S.liveOn) liveToggle();
 }
 
@@ -630,7 +923,27 @@ function renderT6() {
       <button class="p" data-do="t6Off" data-i="${i}" data-need>Ausschalten</button>
       <button data-do="t6Factory" data-i="${i}" data-need>Werkseinstellung</button></div>`).join('')}
     <div id="t6out" class="mono"></div>
-    <p class="mut">Nach dem Speichern: Zündung aus, Fahrertür öffnen, 30 s warten, Motor starten und prüfen. Methode 1 und 2 nicht beide gleichzeitig – erst eine testen.</p>`;
+    <p class="mut">Nach dem Speichern: Zündung aus, Fahrertür öffnen, 30 s warten, Motor starten und prüfen. Methode 1 und 2 nicht beide gleichzeitig – erst eine testen.</p>
+    <h2>T6: Komfort-Schalter</h2>
+    <p class="mut">Zentralelektrik (09), Werte aus VCDS-Anleitungen, an keinem Auto getestet. Geschrieben wird nur, wenn im Kanal 0 oder 1 steht; der alte Wert wird gesichert.</p>
+    ${T6_SWITCHES.map((x, i) => `<p><b>${esc(x.label)}</b> <span class="tag" id="sw${i}">noch nicht gelesen</span> <a href="${x.url}" target="_blank" rel="noopener">Quelle</a></p>
+      <div class="row"><button data-do="swRead" data-i="${i}" data-need>Stand lesen</button><button data-do="swOn" data-i="${i}" data-need>Ein</button><button data-do="swOff" data-i="${i}" data-need>Aus</button></div>`).join('')}`;
+}
+async function t6Switch(action, i) {
+  const x = T6_SWITCHES[+i], value = action === 'on' ? 1 : 0;
+  if (action !== 'read') {
+    if (!await ackWrite()) return;
+    if (!await ask(`<p><b>${esc(x.label)}</b> ${value ? 'einschalten' : 'ausschalten'}?</p><p class="mut">Zündung an, Motor aus. Der alte Wert wird gesichert.</p>`, 'Ja, ausführen')) return;
+  }
+  await op(action === 'read' ? 'Lese Schalter' : 'Ändere Schalter', async () => {
+    const diag = need(), badge = v => { $('sw' + i).textContent = v === 1 ? 'ein' : v === 0 ? 'aus' : `Wert ${v}`; };
+    await diag.run(async () => {
+      if (action === 'read') { const r = await diag.readAdapt(x.mod, x.channel); badge(r.value); say(`Kanal ${x.channel} = ${r.value}`, 'ok'); return; }
+      const r = await diag.writeAdapt(x.mod, x.channel, value, { vin: S.vin, expect: [0, 1] });
+      badge(value);
+      say(r.unchanged ? 'War schon so – nichts geändert.' : 'Gespeichert und geprüft. Zündung aus, 30 s warten, dann testen.', 'ok');
+    });
+  });
 }
 function renderSelects() {
   const mods = moduleList(S.vehicle, S.brand);
@@ -965,7 +1278,11 @@ const actions = {
   t6Read: d => t6('read', d.i), t6Off: d => t6('off', d.i), t6Factory: d => t6('factory', d.i),
   adaptRead, adaptWrite, codingRead, codingWrite, didRead, didWrite,
   undo: d => undo(d.id), undoAll, exportJournal: () => shareFile(`aenderungen-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(S.journal.all(), null, 1)),
-  usedCar, explore, exportExplore, backupAll, console: runConsole, reset: resetModule, copyLog
+  usedCar, explore, exportExplore, backupAll, console: runConsole, reset: resetModule, copyLog,
+  autoCheck, goErrors: () => document.querySelector('nav button[data-tab="errors"]').click(),
+  scanValues: () => scanValues(false), refreshValues: () => scanValues(true),
+  val: d => openValue(d.key), pin: d => togglePin(d.key), valClose: () => { unlockAudio(); $('valDlg').close(); }, preset: d => preset(d.p),
+  swRead: d => t6Switch('read', d.i), swOn: d => t6Switch('on', d.i), swOff: d => t6Switch('off', d.i)
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-do]');
@@ -973,13 +1290,16 @@ document.addEventListener('click', e => {
   const run = actions[b.dataset.do];
   if (run) Promise.resolve(run(b.dataset)).catch(err => say('⚠ ' + err.message, 'err'));
 });
-$('stop').onclick = () => { S.diag?.stop(); S.liveOn = false; S.accel = null; say('Stopp.', 'err'); };
+$('stop').onclick = () => { S.stops++; S.diag?.stop(); S.liveOn = false; S.accel = null; say('Stopp.', 'err'); };
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
   window.scrollTo(0, 0);
 });
 $('q').oninput = lookup;
+$('valSearch').oninput = renderFound;
+$('valDlg').onclose = closeValue;
+$('valChart').onpointermove = chartHover; $('valChart').onpointerdown = chartHover;
 $('demoRun').onchange = () => { if (S.demo) S.demo.running = $('demoRun').checked; };
 $('vehicle').innerHTML = VEHICLES.filter(v => v[0] !== 'auto').map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 $('vehicle').onchange = () => { if (S.elm && S.vin) store.setItem('veh-' + S.vin, $('vehicle').value); setVehicle($('vehicle').value); };

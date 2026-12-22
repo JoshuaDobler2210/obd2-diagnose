@@ -1,0 +1,1082 @@
+# wheel drive engaged|#-Rad-Antrieb aktiv
+#V battery age|#-V-Batterie: Alter
+#V battery state of charge|#-V-Batterie: Ladestand
+#V battery temperature|#-V-Batterie: Temperatur
+#V battery voltage|#-V-Batterie: Spannung
+#WD mode monitor|Allrad-Modus (#WD) Überwachung
+#WD mode switch|Allrad-Modus (#WD) Schalter
+A/C clutch|Klimakupplung
+A/C compressor|Klimakompressor
+A/C compressor load|Klimakompressor: Last
+A/C compressor pressure|Klimakompressor: Druck
+A/C compressor pressure sensor voltage|Klimakompressor: Drucksensor-Spannung
+A/C compressor speed|Klimakompressor: Drehzahl
+A/C compressor torque|Klimakompressor: Drehmoment
+A/C compressor torque, requested|Klimakompressor: angefordertes Drehmoment
+A/C compressor, state|Klimakompressor: Zustand
+A/C refrigerant pressure|Kältemitteldruck
+Acceleration|Beschleunigung
+Accelerator pedal detection blocked|Gaspedal-Erkennung blockiert
+Accelerator pedal limit|Gaspedal-Begrenzung
+Accelerator pedal position|Gaspedalstellung
+Accelerator pedal position #|Gaspedalstellung #
+Accelerator pedal position sensor #|Gaspedalsensor #
+Accelerator pedal position sensor # voltage|Gaspedalsensor # Spannung
+Accelerator pedal potentiometer voltage, track #|Gaspedal-Poti Spannung, Spur #
+Accelerator pedal release detection threshold voltage|Gaspedal: Schwellspannung Loslassen
+Accelerator pedal sensor #|Gaspedalsensor # (Wert)
+Accelerator pedal torque limit|Gaspedal: Drehmomentgrenze
+Accelerator pedal, sensor # voltage|Gaspedal, Sensor # Spannung
+Accelerator position|Fahrpedalstellung
+Actual engine percent torque|Motordrehmoment aktuell (Prozent)
+Actual output shaft speed|Abtriebsdrehzahl aktuell
+Actual position of gear positioner a|Gangsteller A: Position
+Actual position of gear positioner b|Gangsteller B: Position
+Actual position of gear positioner c|Gangsteller C: Position
+Actual position of gear positioner d|Gangsteller D: Position
+Actual torque converter slip|Wandlerschlupf aktuell
+Actual turbine shaft speed|Turbinendrehzahl aktuell
+Actual vehicle speed info. absent|Fahrgeschwindigkeit: Signal fehlt
+Adaptation of throttle valve|Drosselklappen-Anpassung
+Adaptive cruise control frame reception status|Abstandstempomat: Empfangsstatus
+Air conditioning authorization|Klimaanlage: Freigabe
+Air conditioning command|Klimaanlage: Befehl
+Air conditioning compressor shutdown requirement|Klimakompressor: Abschaltung gefordert
+Air conditioning compressor torque|Klimaanlage: Kompressor-Drehmoment
+Air conditioning mode|Klimaanlage: Betriebsart
+Air conditioning pressure|Klimaanlage: Druck
+Air filling|Luftfüllung
+Air inlet temperature sensor voltage|Ansauglufttemperatur-Sensor Spannung
+Air pollution level|Luftverschmutzung
+Air temperature sensor voltage|Lufttemperatur-Sensor Spannung
+Air/fuel ratio|Luft-Kraftstoff-Verhältnis
+Alcohol fuel adaptive correction|Alkohol-Kraftstoff: Korrektur
+All-wheel drive clutch blockage degree|Allradkupplung: Sperrgrad
+All-wheel drive clutch diagnostic signal|Allradkupplung: Diagnosesignal
+All-wheel drive clutch fully open|Allradkupplung ganz offen
+All-wheel drive clutch, commanded control signal|Allradkupplung: Ansteuerung
+All-wheel drive current|Allrad: Strom
+All-wheel drive differential lock engagement|Allrad: Differenzialsperre
+All-wheel drive duty cycle|Allrad: Tastverhältnis
+All-wheel drive front-rear speed differential|Allrad: Drehzahlunterschied vorn/hinten
+All-wheel drive mode|Allrad-Modus
+All-wheel drive pulse width modulation|Allrad: PWM-Ansteuerung
+All-wheel drive voltage|Allrad: Spannung
+Alternator # monitor|Lichtmaschine # Überwachung
+Alternator current output|Lichtmaschine: Strom
+Alternator load|Lichtmaschine: Auslastung
+Alternator power|Lichtmaschine: Leistung
+Alternator set point voltage|Lichtmaschine: Sollspannung
+Ambient air temperature|Umgebungsluft-Temperatur
+Ambient air temperature, v#|Umgebungsluft-Temperatur, Variante #
+Ambient temperature|Außentemperatur
+Ambient temperature sensor voltage|Außentemperatur-Sensor Spannung
+Ambient temperature, alternate|Außentemperatur (zweiter Wert)
+Analysis, clutch # temperature time in range #|Analyse Kupplung #: Zeit im Temperaturbereich #
+Analysis, clutch #, maximum temperature|Analyse Kupplung #: Höchsttemperatur
+Anti - rollover control function|Überschlagschutz-Funktion
+Anti-lock brake FUNCTION|ABS-Funktion
+Anti-lock brake lateral acceleration|ABS: Querbeschleunigung
+Anti-lock brake wheel speed #|ABS: Raddrehzahl #
+Auto emergency braking system request|Notbremsassistent: Anforderung
+Auto mode switch|Auto-Modus-Schalter
+Automatic engine starts counter|Zähler automatische Motorstarts
+Automatic gearbox in defect mode|Automatikgetriebe im Notlauf
+Automatic transmission fluid temperature|Getriebeöl-Temperatur (Automatik)
+Automatic transmission fluid temperature, lifetime max|Getriebeöl-Temperatur: Höchstwert je
+Automatic transmission input speed|Automatikgetriebe: Eingangsdrehzahl
+Automatic transmission output speed|Automatikgetriebe: Ausgangsdrehzahl
+Aux #V battery control mode|Zusatzbatterie #-V: Regelart
+Average battery module voltage|Batteriemodule: mittlere Spannung
+Average fuel consumption|Durchschnittsverbrauch
+Avg. injection time|Mittlere Einspritzzeit
+Axle gear ratio, measured|Achsübersetzung, gemessen
+Barometric pressure|Luftdruck (Umgebung)
+Barometric pressure sensor voltage|Umgebungsdruck-Sensor Spannung
+Battery capacity|Batteriekapazität
+Battery capacity too low for start/stop|Start-Stopp gesperrt: Kapazität zu klein
+Battery charge level|Batterie-Ladestand
+Battery current|Batteriestrom
+Battery current too high for start/stop|Start-Stopp gesperrt: Batteriestrom zu hoch
+Battery current, high range|Batteriestrom, großer Bereich
+Battery current, predicted|Batteriestrom, vorhergesagt
+Battery discharge power limit|Batterie: Entladeleistungs-Grenze
+Battery pack lifetime charge out, throughput|Batterie: entladene Energie gesamt
+Battery percentage, state of charge|Batterie-Ladezustand in Prozent
+Battery quiescent current, low range|Batterie-Ruhestrom, kleiner Bereich
+Battery refresh cycle in progress for start/stop|Start-Stopp: Batterie-Auffrischung läuft
+Battery sensor temperature|Batteriesensor: Temperatur
+Battery state detection status|Batterie-Zustandserkennung
+Battery state of charge too low for start/stop|Start-Stopp gesperrt: Ladestand zu niedrig
+Battery temperature|Batterietemperatur
+Battery temperature too low for auto stop|Auto-Stopp gesperrt: Batterie zu kalt
+Battery voltage|Batteriespannung
+BATTERY VOLTAGE # v|Batteriespannung # V
+Battery voltage at rest|Batterie-Ruhespannung
+Battery voltage too low for auto restart|Wiederstart gesperrt: Spannung zu niedrig
+Battery voltage too low for cold cranking capability|Kaltstart: Batteriespannung zu niedrig
+Battery voltage too low for start/stop|Start-Stopp gesperrt: Spannung zu niedrig
+Battery voltage variant|Batteriespannung (Variante)
+Battery voltage, #V|Batteriespannung, #-V
+Boost|Ladedruck
+Boost air temperature|Ladeluft-Temperatur (Boost)
+Boost pressure|Ladedruck-Messwert
+Boost pressure actuator, commanded duty|Ladedrucksteller: Sollwert Tastverhältnis
+Boost pressure sensor voltage|Ladedrucksensor: Spannung
+Boost pressure wastegate control|Wastegate-Ansteuerung
+Boost pressure wastegate RCO|Wastegate: Tastverhältnis
+Boost pressure, actual|Ladedruck, Ist
+Boost regulator feedback|Ladedruckregler: Rückmeldung
+Brake booster vacuum pressure|Bremskraftverstärker: Unterdruck
+Brake contact duration #|Bremskontakt: Dauer #
+Brake contact, wired|Bremskontakt, verkabelt
+Brake disk drying|Bremsscheiben-Trocknung
+Brake disk drying, odometer at last activation|Scheibentrocknung: km-Stand letzte Aktivierung
+Brake dive limiter function|Bremsnick-Begrenzung
+Brake fluid line hydraulic pressure|Bremsleitungsdruck
+Brake hydraulic pressure, raw count|Bremsdruck, Rohwert
+Brake lights on request|Bremslicht angefordert
+Brake pedal|Bremspedal
+Brake pedal position|Bremspedalstellung
+Brake pressure|Bremsdruck
+Brake pressure sensor|Bremsdrucksensor
+Brake switch|Bremsschalter
+Brake system vacuum pump active|Unterdruckpumpe Bremse aktiv
+Braking detected multiplex signal|Bremsen erkannt (Multiplex-Signal)
+Bypass valve|Bypassventil
+Cabin PTC heater output control|PTC-Zuheizer: Ansteuerung
+Cabin temperature|Innenraumtemperatur
+Calculated nitrogen oxide concentration behind turbocharger|NOx-Konzentration nach Turbo (berechnet)
+Calculated oil temperature|Öltemperatur (berechnet)
+Calculated soot in oil|Ruß im Öl (berechnet)
+Camshaft adaptation, counter due to knock|Nockenwellen-Anpassung: Klopfzähler
+Camshaft adaptation, exhaust bank #, phase position|Nockenwelle Auslass Bank #: Phasenlage
+Camshaft adaptation, intake bank #, phase position|Nockenwelle Einlass Bank #: Phasenlage
+Camshaft adaptation, intake deviation|Nockenwelle Einlass: Abweichung
+Camshaft adjustment, exhaust bank #, actual value|Nockenwellenverstellung Auslass Bank #: Ist
+Camshaft adjustment, exhaust bank #, specified value|Nockenwellenverstellung Auslass Bank #: Soll
+Camshaft adjustment, exhaust, actual value|Nockenwellenverstellung Auslass: Ist
+Camshaft adjustment, intake bank #, actual value|Nockenwellenverstellung Einlass Bank #: Ist
+Camshaft adjustment, intake bank #, specified value|Nockenwellenverstellung Einlass Bank #: Soll
+Camshaft end position|Nockenwelle: Endstellung
+Camshaft position error, exhaust|Nockenwelle Auslass: Positionsfehler
+Camshaft position error, intake|Nockenwelle Einlass: Positionsfehler
+Camshaft position, deviation from the base position|Nockenwelle: Abweichung von Grundstellung
+Camshaft position, exhaust actual|Nockenwelle Auslass: Ist-Position
+Camshaft position, exhaust desired|Nockenwelle Auslass: Soll-Position
+Camshaft position, intake actual|Nockenwelle Einlass: Ist-Position
+Camshaft position, intake desired|Nockenwelle Einlass: Soll-Position
+Camshaft shifter measured position|Nockenwellensteller: gemessene Position
+Camshaft solenoid duty cycle, exhaust|Nockenwellen-Magnetventil Auslass: Tastverhältnis
+Camshaft solenoid duty cycle, intake|Nockenwellen-Magnetventil Einlass: Tastverhältnis
+Camshaft speed|Nockenwellendrehzahl
+Camshaft start position|Nockenwelle: Startstellung
+Camshaft top dead center synchronization|Nockenwelle: OT-Synchronisation
+Canister bleed solenoid valve RCO|Tankentlüftungsventil: Tastverhältnis
+Catalyst temperature|Katalysatortemperatur
+Catalyst temperature, calculated|Katalysatortemperatur (berechnet)
+Cc operating reliably|Tempomat arbeitet zuverlässig
+CC/SL connection after cc button pressed|Tempomat/Begrenzer nach Tempomat-Taste verbunden
+CC/SL connection after sl button pressed|Tempomat/Begrenzer nach Limiter-Taste verbunden
+CC/SL connection authorisation|Tempomat/Begrenzer: Freigabe
+CC/SL deactivation by driver action|Tempomat/Begrenzer vom Fahrer abgeschaltet
+Cell voltage sum|Zellspannungen: Summe
+Centrifugal oil temperature|Fliehkraft-Öltemperatur
+Chain elongation inlet, mileage at last adaptation|Kettenlängung Einlass: km bei letzter Anpassung
+Chain elongation outlet, mileage at last adaptation|Kettenlängung Auslass: km bei letzter Anpassung
+Chain elongation, no of valid initial values, exhaust bank #|Kettenlängung: gültige Startwerte Auslass Bank #
+Chain elongation, no of valid initial values, intake bank #|Kettenlängung: gültige Startwerte Einlass Bank #
+Change of vehicle speed unit|Wechsel der Tempo-Einheit
+Charge air pressure|Ladeluftdruck
+Charge air temp at the turbocharger outlet, calculated|Ladelufttemperatur nach Turbo (berechnet)
+Charge air temperature|Ladelufttemperatur
+Charge air temperature sensor voltage|Ladelufttemperatur-Sensor Spannung
+Charge pressure actuator, maximum sensor voltage|Ladedrucksteller: maximale Sensorspannung
+Charge pressure regulator, lower threshold adaptation|Ladedruckregler: untere Lernschwelle
+Charge pressure regulator, upper threshold adaptation|Ladedruckregler: obere Lernschwelle
+Charger DC output current|Ladegerät: Ausgangsstrom DC
+Charger input power available|Ladegerät: verfügbare Eingangsleistung
+Charger output voltage|Ladegerät: Ausgangsspannung
+Charging inhibit - requested|Laden gesperrt (angefordert)
+Charging state|Ladezustand (Laden läuft)
+Charging station connection, raw count|Ladesäulen-Verbindung (Rohwert)
+Climate control power consumed|Klimaanlage: Leistungsaufnahme
+Clutch # actual pressure|Kupplung #: Ist-Druck
+Clutch # actual pressure raw value|Kupplung #: Ist-Druck Rohwert
+Clutch # actual torque|Kupplung #: Ist-Drehmoment
+Clutch # adaptation basic characteristic point # moment|Kupplung #: Lernpunkt # Moment
+Clutch # adaptation basic characteristic point # position|Kupplung #: Lernpunkt # Position
+Clutch # adaptation end position closed|Kupplung #: Endlage geschlossen (gelernt)
+Clutch # adaptation end position opened|Kupplung #: Endlage offen (gelernt)
+Clutch # adaptation kiss point part # odometer reading|Kupplung #: Schleifpunkt Teil # km-Stand
+Clutch # characteristic curve shift|Kupplung #: Kennlinien-Verschiebung
+Clutch # commanded pressure|Kupplung #: Solldruck
+Clutch # failed adaptations counter|Kupplung #: fehlgeschlagene Anpassungen
+Clutch # friction value correction factor|Kupplung #: Reibwert-Korrektur
+Clutch # protection function engaged quantity|Kupplung #: Schutzfunktion ausgelöst (Anzahl)
+Clutch # successful adaptations counter|Kupplung #: erfolgreiche Anpassungen
+Clutch # temperature|Kupplung #: Temperatur
+Clutch # temperature protection overheat protection # quantity|Kupplung #: Überhitzungsschutz # (Anzahl)
+Clutch # temperature protection warning # quantity|Kupplung #: Temperaturwarnung # (Anzahl)
+Clutch # temperature time in range #|Kupplung #: Zeit im Temperaturbereich #
+Clutch # valve current: actual|Kupplung #: Ventilstrom Ist
+Clutch # valve current: specified|Kupplung #: Ventilstrom Soll
+Clutch # maximum temperature|Kupplung #: Höchsttemperatur
+Clutch adaptation values initial kill point # for K#|Kupplung: Start-Kisspunkt # für K#
+Clutch adaptation values lower current point adaptation K#|Kupplung: unterer Stromwert Anpassung K#
+Clutch center central plate temperature|Kupplung: Temperatur Mittelplatte
+Clutch contact multiplex signal|Kupplungskontakt (Multiplex)
+Clutch contact wire connection|Kupplungskontakt verkabelt
+Clutch engagement point rapid adaptation remaining|Kupplung: Schnellanpassung Greifpunkt offen
+Clutch pedal switch|Kupplungspedalschalter
+Clutch start of travel wiring switch|Kupplung: Anfahrweg-Schalter (verkabelt)
+Clutch start-of-travel switch|Kupplung: Anfahrweg-Schalter
+Clutch temperature|Kupplungstemperatur
+Commanded crankshaft torque|Soll-Drehmoment an der Kurbelwelle
+Commanded generator duty|Lichtmaschine: Soll-Ansteuerung
+Commanded generator voltage|Lichtmaschine: Sollspannung (befohlen)
+Compression test cylinder #|Kompressionstest Zylinder #
+Compressor speed reference|Kompressor-Solldrehzahl
+Computer supply voltage|Versorgungsspannung Steuergerät
+Computer, current mileage|Kilometerstand im Steuergerät
+Contactor voltage negative|Schützspannung Minus
+Contactor voltage positive|Schützspannung Plus
+Contactor voltage total|Schützspannung gesamt
+Control module temperature|Temperatur Steuergerät
+Control module voltage|Spannung Steuergerät
+Controlled coolant thermostat OCR|Kühlmittelthermostat: Ansteuerung
+Converter loss torque|Wandler-Verlustmoment
+Converter speed ratio|Wandler-Drehzahlverhältnis
+Coolant circulation pump, control|Kühlmittelpumpe: Ansteuerung
+Coolant fan # duty cycle|Kühlerlüfter #: Tastverhältnis
+Coolant fan #, activation|Kühlerlüfter #: Ansteuerung
+Coolant fan, requested by A/C|Kühlerlüfter: Anforderung durch Klima
+Coolant heater operation mode|Kühlmittelheizer: Betriebsart
+Coolant heater power|Kühlmittelheizer: Leistung
+Coolant pump a control speed, commanded|Kühlmittelpumpe A: Solldrehzahl
+Coolant pump b control speed, commanded|Kühlmittelpumpe B: Solldrehzahl
+Coolant temperature|Kühlmitteltemperatur
+Coolant temperature at engine start|Kühlmitteltemperatur beim Start
+Coolant temperature at radiator outlet|Kühlmitteltemperatur Kühleraustritt
+Coolant temperature at radiator outlet v.#|Kühlmitteltemperatur Kühleraustritt, Variante #
+Coolant temperature modeled value|Kühlmitteltemperatur (Modellwert)
+Coolant temperature sensor voltage|Kühlmitteltemperatur-Sensor Spannung
+Cooling request by injection|Kühlanforderung durch Einspritzung
+Correction values for main press adaptation: high press on clutch #|Hauptdruck-Korrektur: hoher Druck Kupplung #
+Correction values for main press adaptation: low press on clutch #|Hauptdruck-Korrektur: niedriger Druck Kupplung #
+Correction values for main pressure adaptation|Hauptdruck-Korrekturwerte
+Correction values for main pressure adaptation high pressure on clutch #|Hauptdruck-Anpassung: hoch, Kupplung #
+Correction values for main pressure adaptation low pressure on clutch #|Hauptdruck-Anpassung: niedrig, Kupplung #
+Counter steer support|Gegenlenk-Unterstützung
+Counter steer support, odometer, last activated|Gegenlenk-Unterstützung: km letzte Aktivierung
+Counter steer support, steering torque|Gegenlenk-Unterstützung: Lenkmoment
+Coupler|Koppler
+Crankshaft rotation angle when closing the quantity control valve|Kurbelwinkel beim Schließen des Mengenventils
+Crankshaft speed|Kurbelwellendrehzahl
+Crankshaft sync loss counter|Kurbelwelle: Synchronisationsverluste
+Crankshaft synchronization|Kurbelwellen-Synchronisation
+Cruise control|Tempomat
+Cruise control function|Tempomat-Funktion
+Cruise control/speed limiter buttons|Tempomat-/Begrenzer-Tasten
+Cruise control/speed limiter function|Tempomat-/Begrenzer-Funktion
+Current gear|Aktueller Gang
+Current lower pressure point clutch # from current to pressure adaptation|Unterer Druckpunkt Kupplung # (Strom→Druck)
+Current upper pressure point clutch # from current to pressure adaptation|Oberer Druckpunkt Kupplung # (Strom→Druck)
+Cylinder # fuel balance correction|Zylinder #: Einspritzmengen-Korrektur
+Cylinder # fuel quantity|Zylinder #: Einspritzmenge
+Cylinder # knock|Zylinder #: Klopfen
+Cylinder # misfire count|Zylinder #: Fehlzündungen
+Cylinder # misfire counter|Zylinder #: Aussetzerzähler
+Cylinder head temperature|Zylinderkopf-Temperatur
+Cylinder head temperature, alternate|Zylinderkopf-Temperatur (zweiter Wert)
+Cylinder head temperature, sensor #|Zylinderkopf-Temperatur, Sensor #
+Damper valve upstream temperature|Temperatur vor der Klappe
+DC charger status|DC-Schnellladen: Status
+DC charging system contactor voltage|DC-Laden: Schützspannung
+Desired torque converter slip|Wandlerschlupf Soll
+Diagnostic light request|Diagnoseleuchte angefordert
+Diesel exhaust fluid level|AdBlue-Füllstand
+Diesel particulate filter delta pressure|Partikelfilter: Differenzdruck
+Diesel particulate filter exhaust gas flow volume|Partikelfilter: Abgasvolumenstrom
+Diesel particulate filter field regeneration lock status|Partikelfilter: Regeneration im Feld gesperrt
+Diesel particulate filter field regeneration request|Partikelfilter: Feld-Regeneration angefordert
+Diesel particulate filter fuel consumption since last regeneration|Partikelfilter: Verbrauch seit Regeneration
+Diesel particulate filter inlet lambda value|Partikelfilter: Lambda am Eingang
+Diesel particulate filter inlet temperature|Partikelfilter: Temperatur Eingang
+Diesel particulate filter oil ash volume|Partikelfilter: Aschemenge
+Diesel particulate filter outlet temperature|Partikelfilter: Temperatur Ausgang
+Diesel particulate filter regen status|Partikelfilter: Regen.-Status
+Diesel particulate filter regeneration level current|Partikelfilter: Regenerationsgrad aktuell
+Diesel particulate filter regeneration release requirement|Partikelfilter: Freigabe Regeneration
+Diesel particulate filter regeneration status|Partikelfilter: Regenerationsstatus
+Diesel particulate filter regeneration time counter|Partikelfilter: Regenerations-Zeitzähler
+Diesel particulate filter service regeneration current duration|Partikelfilter: Dauer Service-Regeneration
+Diesel particulate filter soot level|Partikelfilter: Rußbeladung
+Diesel particulate filter soot load, variant #|Partikelfilter: Rußlast, Variante #
+Diesel particulate filter statistics average drive cycle time during charge cycle|DPF-Statistik: mittlere Fahrzeit je Ladezyklus
+Diesel particulate filter statistics error status|DPF-Statistik: Fehlerstatus
+Diesel particulate filter statistics exhaust temperature regulation average value|DPF-Statistik: Mittelwert Abgastemperatur-Regelung
+Diesel particulate filter statistics number of interrupted regenerations|DPF-Statistik: abgebrochene Regenerationen
+Diesel particulate filter statistics regeneration blocked status|DPF-Statistik: Regeneration blockiert
+Diesel particulate filter statistics regeneration request|DPF-Statistik: Regenerations-Anforderung
+Diesel particulate filter statistics regeneration time|DPF-Statistik: Regenerationszeit
+Diesel particulate filter statistics regeneration time slice not possible in charge cycle|DPF-Statistik: Regenerationsfenster nicht möglich
+Diesel particulate filter statistics route in charge cycle|DPF-Statistik: Strecke je Ladezyklus
+Diesel particulate filter surface temperature|Partikelfilter: Oberflächentemperatur
+Diesel particulate filter time since last regeneration|Partikelfilter: Zeit seit Regeneration
+Diesel particulate filter unburned fuel calculated|Partikelfilter: unverbrannter Kraftstoff
+Diesel particulate filter, distance since last regeneration|Partikelfilter: km seit Regeneration
+Dilution of oil with fuel|Kraftstoff im Motoröl (Verdünnung)
+Distance since DTC clear|Strecke seit Fehlerlöschung
+Distance since last complete regeneration|Strecke seit letzter kompletter Regeneration
+Distance since last oil change|Strecke seit letztem Ölwechsel
+Distance since last regeneration|Strecke seit letzter Regeneration
+Distance to empty|Restreichweite
+Distance to empty, calculated|Restreichweite (berechnet)
+Distance to empty, displayed|Restreichweite (Anzeige)
+Distance traveled since diagnostic trouble codes cleared|Strecke seit Löschen der Fehlercodes
+Distance traveled while mil was activated|Strecke mit Motorleuchte an
+Distance when fault first occurred|Strecke beim ersten Auftreten des Fehlers
+Distance with MIL|Strecke mit Motorleuchte
+Double loop adaptive|Doppelschleifen-Adaption
+Downshift point adaptation voltage|Rückschaltpunkt-Anpassung: Spannung
+Downstream oxygen sensor|Lambdasonde nach Kat
+Downstream oxygen sensor heating|Lambdasonde nach Kat: Heizung
+DPF surface temperature|DPF-Oberflächentemperatur
+Drive cycles counter|Zähler Fahrzyklen
+Drive motor current|E-Motor: Strom
+Drive motor torque|E-Motor: Drehmoment
+Driver demand torque|Fahrerwunsch-Drehmoment
+Driver Door Ajar|Fahrertür offen
+Driver torque requested #|Fahrerwunsch-Drehmoment #
+Driver window|Fahrerfenster
+Driving strategy mountain factor|Fahrstil: Berg-Faktor
+Driving strategy sport factor|Fahrstil: Sport-Faktor
+Driving time ecological|Fahrzeit ökonomisch
+Driving time in eco mode|Fahrzeit im Eco-Modus
+Driving time manual|Fahrzeit manuell
+Driving time sporty|Fahrzeit sportlich
+Driving type|Fahrstil-Art
+DTC counter|Fehlerzähler
+Duration of - button press|Dauer Tastendruck „−“
+Duration of + button press|Dauer Tastendruck „+“
+Duration of resume button press|Dauer Tastendruck „Resume“
+Duration of suspend button press|Dauer Tastendruck „Pause“
+Ea#b boost pressure regulator, commanded|EA#b: Ladedruckregler Sollwert
+Early ignition counter, cylinder #|Zylinder #: Frühzündungs-Zähler
+Early ignition counter, total, cylinder #|Zylinder #: Frühzündungen gesamt
+eCall battery charge level|eCall-Batterie: Ladestand
+ECall battery charge level|Notruf-Batterie (eCall): Ladestand
+eCall battery status|eCall-Batterie: Status
+ECall battery status|Notruf-Batterie (eCall): Status
+Effective injection duration|Effektive Einspritzdauer
+Electric additional coolant pump control, high circle|Zusatz-Kühlmittelpumpe (Hochkreis)
+Electronic brakeforce distrib. function|Elektronische Bremskraftverteilung
+Electronic differential lock: active|Elektronische Differenzialsperre aktiv
+Electronic differential lock: front left brake temperature|EDS: Bremsentemperatur vorne links
+Electronic differential lock: front right brake temperature|EDS: Bremsentemperatur vorne rechts
+Electronic differential lock: rear left brake temperature|EDS: Bremsentemperatur hinten links
+Electronic differential lock: rear right brake temperature|EDS: Bremsentemperatur hinten rechts
+Emergency braking anticipation function|Notbrems-Vorahnung
+Emergency braking assistance function|Bremsassistent
+Energy content|Energieinhalt
+Engaged position side a gear selector # and neutral|Schaltgabel Seite A, Wähler # / Neutral
+Engaged position side a gear selector # and reverse|Schaltgabel Seite A, Wähler # / Rückwärts
+Engaged position side a gear selector #-#|Schaltgabel Seite A, Wähler #-#
+Engaged position side b gear selector # and neutral|Schaltgabel Seite B, Wähler # / Neutral
+Engaged position side b gear selector # and reverse|Schaltgabel Seite B, Wähler # / Rückwärts
+Engaged position side b gear selector #-#|Schaltgabel Seite B, Wähler #-#
+Engine control module temperature|Temperatur Motorsteuergerät
+Engine fuel rate|Kraftstoffverbrauch Motor
+Engine immobiliser|Wegfahrsperre
+Engine load|Motorlast
+Engine load, actual|Motorlast aktuell
+Engine oil level|Motorölstand
+Engine oil pressure - desired|Öldruck Soll
+Engine oil sump temperature|Ölwannen-Temperatur
+Engine oil temperature|Öltemperatur
+Engine oil temperature, alternate|Öltemperatur (zweiter Wert)
+Engine oil temperature, estimated|Öltemperatur (geschätzt)
+Engine oil temperature, variant #|Öltemperatur, Variante #
+Engine outlet coolant temperature calculated|Kühlmittel am Motoraustritt (berechnet)
+Engine reference torque|Motor-Referenzdrehmoment
+Engine rotation count|Zähler Motorumdrehungen
+Engine RPM|Motordrehzahl
+Engine RPM at idle required|Leerlauf-Solldrehzahl
+Engine run time|Motorlaufzeit
+Engine specified torque during transmission intervention|Solldrehmoment beim Getriebeeingriff
+Engine speed|Motordrehzahl (Signal)
+Engine speed required by air con|Drehzahlanforderung der Klimaanlage
+Engine torque|Motordrehmoment
+Engine torque control|Drehmomentregelung
+Engine torque control function|Drehmomentregelung: Funktion
+Engine torque limitation|Drehmomentbegrenzung
+Engine torque loss|Drehmomentverlust
+Engine torque reference value|Drehmoment-Referenzwert
+Engine torque, reference|Referenz-Drehmoment
+EV supply equipment type detected|Erkannter Ladepunkt-Typ
+Evaporative pressure sensor voltage|Tankentlüftung: Drucksensor-Spannung
+Evaporative purge|Tankentlüftung: Spülung
+Evaporator temperature|Verdampfer-Temperatur
+Exhaust back pressure|Abgasgegendruck
+Exhaust camshaft phasing|Nockenwelle Auslass: Verstellung
+Exhaust camshaft shifter set point|Nockenwellensteller Auslass: Sollwert
+Exhaust camshaft shifter sv control OCR|Nockenwellensteller Auslass: Ventilansteuerung
+Exhaust camshaft, adaptation bias|Nockenwelle Auslass: Lern-Versatz
+Exhaust camshaft, adaptation sensor tolerance|Nockenwelle Auslass: Sensor-Toleranz
+Exhaust gas recirculation|AGR (Abgasrückführung)
+Exhaust gas recirculation cooler inlet temperature|AGR-Kühler: Temperatur Eintritt
+Exhaust gas recirculation cooler outlet temperature|AGR-Kühler: Temperatur Austritt
+Exhaust gas recirculation duty cycle|AGR: Tastverhältnis
+Exhaust gas recirculation inlet temperature|AGR: Temperatur Eintritt
+Exhaust gas recirculation open|AGR offen
+Exhaust gas recirculation temperature|AGR-Temperatur
+Exhaust gas recirculation temperature a|AGR-Temperatur A
+Exhaust gas recirculation throttle position signal|AGR-Klappe: Stellungssignal
+Exhaust gas recirculation valve duty|AGR-Ventil: Ansteuerung
+Exhaust gas recirculation valve position measured|AGR-Ventil: gemessene Stellung
+Exhaust gas recirculation valve position, desired|AGR-Ventil: Sollstellung
+Exhaust gas temperature|Abgastemperatur
+Exhaust gas temperature #|Abgastemperatur #
+Exhaust gas temperature after oxidation catalyst, before particulate filter|Abgastemp. nach Oxi-Kat (vor Partikelfilter)
+Exhaust gas temperature after particulate filter|Abgastemperatur nach Partikelfilter
+Exhaust gas temperature after turbo, before oxidation catalyst|Abgastemp. nach Turbo (vor Oxi-Kat)
+Exhaust gas temperature before catalyst|Abgastemperatur vor Kat
+Exhaust gas temperature sensor #|Abgastemperatur-Sensor #
+Exhaust gas temperature, bank #|Abgastemperatur, Bank #
+Exhaust temperature control downstream oxidation catalyst filtered model error|Abgastemp.-Regelung: Modellfehler nach Oxi-Kat
+Exterior ambient temperature|Außen-Umgebungstemperatur
+Exterior lighting state|Außenbeleuchtung: Zustand
+Exterior temperature|Temperatur außen
+EXTERNAL TEMPERATURE, raw count|Außentemperatur (Rohwert)
+Fan high speed request|Lüfter: hohe Stufe angefordert
+Fan speed demanded|Lüfter: angeforderte Drehzahl
+Fan speed indicated|Lüfter: angezeigte Drehzahl
+Fan speed sensor|Lüfter: Drehzahlsensor
+Fan speed, desired|Lüfter: Solldrehzahl
+FAN SPEED, raw count|Lüfterdrehzahl (Rohwert)
+Fault finding version|Fehlersuch-Version
+First offset valve closed|Erstes Offset-Ventil geschlossen
+First start|Erster Start
+FL wheel speed|Raddrehzahl vorne links
+Flywheel target programming|Schwungrad-Zielprogrammierung
+Flywheel, target programming|Schwungrad: Ziel-Programmierung
+Focus Parking Brake State|Parkbremse: Zustand
+Foot distribution motor set point|Fußraumklappe: Motor-Sollstellung
+Footwell - vent distrib flap position|Fußraum-Luftklappe: Stellung
+FR wheel speed|Raddrehzahl vorne rechts
+Front left deflector temperature|Ausströmer vorne links: Temperatur
+Front left flat tire indicator|Reifenpanne vorne links
+Front left temperature flap actual value|Temperaturklappe vorne links: Ist
+Front left tire pressure|Reifendruck vorne links
+Front left tire pressure diffusion indicator|Reifen vorne links: Druckverlust (Diffusion)
+Front left wheel speed|Raddrehzahl vorne links (Sensor)
+Front left-hand wheel calibration|Radkalibrierung vorne links
+Front right deflector temperature|Ausströmer vorne rechts: Temperatur
+Front right flat tire indicator|Reifenpanne vorne rechts
+Front right temperature flap actual value|Temperaturklappe vorne rechts: Ist
+Front right tire pressure|Reifendruck vorne rechts
+Front right tire pressure diffusion indicator|Reifen vorne rechts: Druckverlust (Diffusion)
+Front right wheel speed|Raddrehzahl vorne rechts (Sensor)
+Front right-hand wheel calibration|Radkalibrierung vorne rechts
+Fuel consumption|Kraftstoffverbrauch
+Fuel consumption - actual drive cycle|Verbrauch im aktuellen Fahrzyklus
+Fuel filter: water level sensor #|Kraftstofffilter: Wassersensor #
+Fuel flow correction for cylinder no. #|Einspritz-Korrektur Zylinder #
+Fuel flow rate|Kraftstoff-Durchfluss
+Fuel injection impulse width|Einspritz-Impulsdauer
+Fuel level|Tankfüllstand
+Fuel level input %|Tankgeber-Eingang %
+Fuel level input, v#|Tankgeber-Eingang, Variante #
+Fuel level variant|Tankfüllstand (Variante)
+Fuel level, low|Tank fast leer
+Fuel mix correction coefficient|Gemisch-Korrekturfaktor
+Fuel pressure regulator position|Kraftstoffdruckregler: Stellung
+Fuel pressure sensor voltage, low|Niederdruck-Kraftstoffsensor: Spannung
+Fuel pressure, high desired|Kraftstoff-Hochdruck Soll
+Fuel pressure, low actual|Kraftstoff-Niederdruck Ist
+Fuel pressure, low desired|Kraftstoff-Niederdruck Soll
+Fuel pump adaptation|Kraftstoffpumpen-Anpassung
+Fuel pump control circuit|Kraftstoffpumpen-Steuerkreis
+Fuel pump duty cycle|Kraftstoffpumpe: Tastverhältnis
+Fuel pump duty cycle, low pressure|Niederdruckpumpe: Tastverhältnis
+Fuel pump priming complete|Kraftstoffpumpe: Vorlauf fertig
+Fuel pump pulse width, bank #|Kraftstoffpumpe: Pulsweite Bank #
+Fuel pump, commanded duty|Kraftstoffpumpe: Sollansteuerung
+Fuel rail gauge pressure|Raildruck (Überdruck)
+Fuel rail pressure|Raildruck
+Fuel rail pressure control|Raildruckregelung
+Fuel rail sensor voltage, high pressure|Hochdruck-Railsensor: Spannung
+Fuel rate difference, injector/sensor|Mengendifferenz Injektor/Sensor
+Fuel system # status|Kraftstoffsystem #: Status
+Fuel tank level|Tankinhalt
+Fuel tank level, estimated|Tankinhalt (geschätzt)
+Fuel tank pressure|Tankinnendruck
+Fuel tank temperature|Temperatur im Tank
+Fuel temperature|Kraftstofftemperatur
+Fuel temperature a|Kraftstofftemperatur A
+Fuel trim, long term|Gemischkorrektur Langzeit
+Fuel trim, short term|Gemischkorrektur Kurzzeit
+Gas mode|Gasbetrieb
+Gear|Gang
+Gear actuator adaptation engaged position G#|Gangsteller gelernt: Gang # eingelegt
+Gear actuator adaptation engaged position GR|Gangsteller gelernt: Rückwärtsgang eingelegt
+Gear actuator adaptation synchronization position G#|Gangsteller gelernt: Synchronpunkt Gang #
+Gear actuator adaptation synchronization position reverse|Gangsteller gelernt: Synchronpunkt Rückwärts
+Gear commanded|Gang angefordert
+Gear ratio, commanded|Übersetzung (Sollwert)
+Gear selector a adaptation neutral position|Gangwähler A: gelernte Neutralstellung
+Gear selector b adaptation neutral position|Gangwähler B: gelernte Neutralstellung
+Gear selector c adaptation neutral position|Gangwähler C: gelernte Neutralstellung
+Gear selector d adaptation neutral position|Gangwähler D: gelernte Neutralstellung
+Gear selector synchronous position G#|Gangwähler: Synchronposition Gang #
+Gear selector synchronous position, reverse|Gangwähler: Synchronposition Rückwärts
+Gear, engaged|Eingelegter Gang
+Gear, shift|Gang, Schaltvorgang
+Gearbox ratio|Getriebe-Übersetzung
+Gearbox ratio, target|Getriebe-Übersetzung Soll
+Gearbox type|Getriebetyp
+Generator coil temperature|Generator: Wicklungstemperatur
+Generator control|Generator-Regelung
+Generator current|Generatorstrom
+Generator load|Generatorlast
+Generator load normalized value|Generatorlast (normiert)
+Generator load signal|Generator-Lastsignal
+Generator performance|Generator-Leistung
+Generator torque request|Generator: angefordertes Moment
+Glow plug preheat time|Vorglühzeit
+Glow plug, commanded status|Glühkerzen: Ansteuerung
+Grill shutter duty cycle|Kühlerjalousie: Tastverhältnis
+Grill shutter position|Kühlerjalousie: Stellung
+Gross engine torque|Brutto-Motordrehmoment
+Heated oxygen sensor temperature signal|Lambdasonde: Heizung Temperatursignal
+Heater circulation pump, nominal value|Heizungs-Umwälzpumpe: Sollwert
+Heater for nozzles active|Düsenheizung aktiv
+Heating resistor type|Heizwiderstand-Typ
+Heating resistors active count|Aktive Heizwiderstände
+Height correction|Höhenkorrektur
+High press EGR closing v#|Hochdruck-AGR schließt, Variante #
+High voltage AC charger coupler temperature|HV-Ladebuchse: Temperatur
+High voltage battery current|Hochvoltbatterie: Strom
+High voltage battery energy information|Hochvoltbatterie: Energiedaten
+High voltage battery intake air temperature|Hochvoltbatterie: Zuluft-Temperatur
+High voltage charger current, requested|HV-Ladegerät: angeforderter Strom
+High voltage charger input power available, raw count|HV-Ladegerät: verfügbare Leistung (Rohwert)
+High voltage charger output current measured|HV-Ladegerät: gemessener Ausgangsstrom
+High voltage charger output reduction temperature|HV-Ladegerät: Temperatur-Drosselung
+High voltage charger output voltage, raw count|HV-Ladegerät: Ausgangsspannung (Rohwert)
+High voltage charger pilot voltage|HV-Ladegerät: Pilotspannung
+High voltage charger pilot voltage, raw count|HV-Ladegerät: Pilotspannung (Rohwert)
+High voltage charger proximity voltage|HV-Ladegerät: Proximity-Spannung
+High voltage charger status|HV-Ladegerät: Status
+High voltage charger voltage, requested|HV-Ladegerät: angeforderte Spannung
+High voltage charger, maximum power|HV-Ladegerät: maximale Leistung
+High voltage current|Hochvolt-Strom
+High voltage DC charger coupler temperature|HV-DC-Ladebuchse: Temperatur
+High voltage DC charger coupler temperature #|HV-DC-Ladebuchse: Temperatur #
+High voltage DC charger status|HV-DC-Laden: Status
+High voltage leakage resistance bus negative|HV-Isolationswiderstand Minus
+High voltage leakage resistance bus positive|HV-Isolationswiderstand Plus
+High-voltage battery current|HV-Batterie: Strom
+High-voltage battery current low range|HV-Batterie: Strom (kleiner Bereich)
+High-voltage battery voltage, raw count|HV-Batterie: Spannung (Rohwert)
+Highbeam Status|Fernlicht
+Hill descent control|Bergabfahrhilfe
+Hill descent control switch|Bergabfahrhilfe: Schalter
+Hill descent control, incline|Bergabfahrhilfe: Gefälle
+Hill start|Anfahrhilfe am Berg
+Hood Ajar?|Motorhaube offen
+HV battery age|HV-Batterie: Alter
+HV battery charge|HV-Batterie: Ladung
+HV battery charge power limit|HV-Batterie: Ladeleistungs-Grenze
+HV battery charge, displayed|HV-Batterie: angezeigte Ladung
+HV battery coolant inlet temperature|HV-Batterie: Kühlmittel Eintritt
+HV battery current|HV-Batteriestrom
+HV battery energy|HV-Batterie: Energie
+HV battery energy content|HV-Batterie: Energieinhalt
+HV battery maximum energy, raw count|HV-Batterie: maximale Energie (Rohwert)
+HV battery maximum power|HV-Batterie: maximale Leistung
+HV battery state of charge|HV-Batterie: Ladestand
+HV battery state of health|HV-Batterie: Gesundheit (SoH)
+HV battery temperature|HV-Batterie: Temperatur
+HV battery temperature load|HV-Batterie: Temperaturbelastung
+HV battery thermal operation mode|HV-Batterie: Thermomanagement-Modus
+HV battery total ampere hours of charge|HV-Batterie: Ah geladen gesamt
+HV battery total ampere hours of discharge|HV-Batterie: Ah entladen gesamt
+HV battery total kilowatt hours of charge|HV-Batterie: kWh geladen gesamt
+HV battery total kilowatt hours of discharge|HV-Batterie: kWh entladen gesamt
+HV battery voltage|HV-Batterie: Spannung
+HV negative leakage voltage|HV-Minus: Leckspannung
+HV positive leakage voltage|HV-Plus: Leckspannung
+Hybrid battery pack remaining charge|Hybrid-Batterie: Restladung
+Hydraulic brake booster: active|Bremskraftverstärker hydraulisch aktiv
+Idle adaptive correction|Leerlauf-Korrektur (gelernt)
+Idle regulation integral correction|Leerlaufregelung: I-Anteil
+Idle speed reference|Leerlauf-Solldrehzahl (Referenz)
+Idle speed regulation|Leerlaufregelung
+IGA_CYL_KNK, #|Zündwinkel Zylinder # (Klopfregelung)
+IGA_CYL_KNK, #, raw|Zündwinkel Zylinder # (Klopfregelung, roh)
+IGA_IGC, #|Zündwinkel IGC #
+Ignition correction, cylinder #|Zündkorrektur Zylinder #
+Ignition cycles|Zündzyklen
+Ignition timing advance|Zündzeitpunkt (Frühzündung)
+Ignition timing angle retard, cylinder #|Zündwinkel-Rücknahme Zylinder #
+Ignition timing, cylinder #|Zündzeitpunkt Zylinder #
+Image of engine torque|Motordrehmoment (Abbild)
+Impact detected|Aufprall erkannt
+In car temperature|Innenraumtemperatur (im Wagen)
+Injection control pressure|Einspritz-Steuerdruck
+Injection control pressure sensor voltage|Einspritz-Steuerdrucksensor: Spannung
+Injection duration|Einspritzdauer
+Injection fuel pump PWM control|Einspritzpumpe: PWM-Ansteuerung
+Injection mode|Einspritz-Betriebsart
+Injection pressure regulator duty cycle|Einspritzdruckregler: Tastverhältnis
+Injection speed injector #|Einspritzgeschwindigkeit Injektor #
+Injector # rail pressure calibration point #|Injektor #: Raildruck-Kalibrierpunkt #
+Injector control module cam and crank sync|Injektorsteuergerät: Nocken/Kurbel-Sync
+Injector control module logic power|Injektorsteuergerät: Logik-Versorgung
+Injector control module main power|Injektorsteuergerät: Haupt-Versorgung
+Injector impulse width|Injektor-Impulsdauer
+Inlet air temperature|Einlassluft-Temperatur
+Inlet camshaft dephaser control OCR|Einlassnockenwellen-Versteller: Ansteuerung
+Inlet camshaft dephaser set point|Einlassnockenwellen-Versteller: Sollwert
+Inlet camshaft dephaser solenoid programming|Einlassnockenwellen-Versteller: Programmierung
+Inlet camshaft dephasing|Einlassnockenwelle: Verstellung
+Inlet flap control|Einlassklappen-Steuerung
+Inlet flaps - actual value|Einlassklappen: Ist
+Inlet flaps - requested value|Einlassklappen: Soll
+Input shaft #|Eingangswelle #
+Intake air temperature #|Ansauglufttemperatur #
+Intake air temperature in intake manifold|Ansauglufttemperatur im Saugrohr
+Intake air temperature raw value|Ansauglufttemperatur (Rohwert)
+Intake camshaft adaptation unit # phase length|Einlassnocke: Phasenlänge Einheit #
+Intake camshaft signal edge position adapted edge #|Einlassnocke: Flanke gelernt #
+Intake camshaft, adaptation bias|Einlassnockenwelle: Lern-Versatz
+Intake camshaft, adaptation sensor tolerance|Einlassnockenwelle: Sensor-Toleranz
+Intake phase deviation, actual value|Einlass-Phasenabweichung (Ist)
+Intake temperature fault|Ansaugtemperatur: Fehler
+Intake temperature sensor voltage|Ansaugtemperatur-Sensor Spannung
+Intake temperature, alternate|Ansaugtemperatur (zweiter Wert)
+Intercooler air output temperature|Ladeluft nach Ladeluftkühler: Temperatur
+Interior temperature|Innenraumtemperatur (Sensor)
+Internal fault code|Interner Fehlercode
+Internal temperature|Innentemperatur
+Kick down|Kickdown
+Kilometers driven since last event on K#|km seit letztem Ereignis an K#
+Knock counter, cylinder #|Klopfzähler Zylinder #
+Knock retard #|Klopf-Rücknahme #
+Knock sensor, #|Klopfsensor #
+Knock sensor, cylinder #|Klopfsensor Zylinder #
+Knock signal, average|Klopfsignal (Mittelwert)
+Lambda correction|Lambda-Korrektur
+Lambda output value|Lambda-Ausgabewert
+Lambda value|Lambdawert
+Lambda, commanded|Lambda Soll
+Last adaptive value programmed|Letzter programmierter Lernwert
+Last offset valve closed|Letztes Offset-Ventil geschlossen
+Lateral acceleration|Querbeschleunigung
+Lateral angle, raw count|Querneigung (Rohwert)
+Launch control counter, variant #|Launch-Control-Zähler, Variante #
+Leakage resistance bus overall|Isolationswiderstand gesamt
+Leg deflector temperature|Fußraum-Ausströmer: Temperatur
+Liquefied petroleum gas pressure|Autogas-Druck (LPG)
+Lock Status|Verriegelungsstatus
+Long term fuel trim at idle, direct injection|Langzeit-Korrektur Leerlauf (Direkteinspritzung)
+Long term fuel trim at idle, port injection|Langzeit-Korrektur Leerlauf (Saugrohr)
+Long term fuel trim bank #|Gemisch-Langzeitkorrektur Bank #
+Long term fuel trim direct injection at load|Langzeit-Korrektur Last (Direkteinspritzung)
+Long term fuel trim port injection at load|Langzeit-Korrektur Last (Saugrohr)
+Longitudinal acceleration|Längsbeschleunigung
+Longitudinal acceleration programming offset|Längsbeschleunigung: Offset
+Longitudinal acceleration, raw|Längsbeschleunigung (roh)
+Low fuel pressure, actual|Niederdruck Kraftstoff Ist
+Low fuel pressure, commanded|Niederdruck Kraftstoff Soll
+Low oil pressure switch|Öldruckschalter (niedrig)
+Low side fuel rail pressure|Niederdruck am Kraftstoffrail
+Lower adapted coupling point clutch # from kiss point adaptation|Kupplung #: unterer Koppelpunkt (Schleifpunkt)
+Lower adapted coupling point K# from micro-slip path adaptation|K#: unterer Koppelpunkt (Mikroschlupf)
+Lower pack coolant inlet temp|Unteres Batteriepaket: Kühlmittel Eintritt
+Lower pack coolant outlet temp|Unteres Batteriepaket: Kühlmittel Austritt
+Main cat oxygen storage capacity age correction factor|Hauptkat: O₂-Speicher Alterungsfaktor
+Main injection duration|Haupteinspritzung: Dauer
+Main injection start position|Haupteinspritzung: Beginn
+Manifold absolute pressure, high resolution|Saugrohr-Absolutdruck (fein)
+Manifold air temperature|Saugrohr-Lufttemperatur
+Manifold pressure|Saugrohrdruck
+Manifold pressure sensor voltage|Saugrohrdruck-Sensor Spannung
+Manifold temperature|Saugrohr-Temperatur
+Manual engine starts counter|Zähler manuelle Motorstarts
+Manual gearbox lever in neutral|Schalthebel im Leerlauf
+Manual or assisted parking brake|Parkbremse (manuell/unterstützt)
+Mass airflow sensor frequency|Luftmassenmesser: Frequenz
+Mass fuel, desired|Einspritzmasse Soll
+Master brake cylinder pressure|Hauptbremszylinder-Druck
+Mastervac pressure|Bremskraftverstärker: Druck
+Mastervac pressure sensor voltage|Bremskraftverstärker-Drucksensor: Spannung
+Mastervac pressure switch signal|Bremskraftverstärker: Druckschalter
+Maximum adaptive richness value|Gemisch-Anreicherung: Lernwert Max
+Maximum charge current|Maximaler Ladestrom
+Maximum discharge power limit|Maximale Entladeleistung
+Maximum oil level for the service interval|Max. Ölstand für Serviceintervall
+Maximum permissible speed|Zulässige Höchstgeschwindigkeit
+Maximum vehicle speed|Höchstgeschwindigkeit
+Minimum adaptive richness value|Gemisch-Anreicherung: Lernwert Min
+Minimum battery module voltage|Batteriemodule: niedrigste Spannung
+Minimum oil level for the service interval|Min. Ölstand für Serviceintervall
+Misfire acceleration, cylinder #|Fehlzündung: Beschleunigungswert Zylinder #
+Misfire counter, total|Fehlzündungen gesamt
+Misfire events, latest cycle|Fehlzündungen im letzten Zyklus
+Misfire monitor status|Aussetzer-Überwachung: Status
+Misfires / # revolutions, cylinder #|Aussetzer / # Umdrehungen, Zylinder #
+Misfires per # revolutions #|Aussetzer je # Umdrehungen #
+Misfires total|Aussetzer gesamt
+Misfires, cylinder #|Aussetzer Zylinder #
+Motor electronic coolant temperature II|Motorelektronik: Kühlmitteltemperatur II
+Motor electronics coolant temperature|Motorelektronik: Kühlmitteltemperatur
+Motor status|Motorstatus
+Motorised throttle OCR|Elektr. Drosselklappe: Ansteuerung
+N_#|Drehzahl N_#
+Navigation altitude|Navi: Höhe
+Navigation heading|Navi: Richtung
+Navigation speed|Navi: Geschwindigkeit
+Neutral position gear selector # and neutral|Schaltgabel Neutral: Wähler # / Neutral
+Neutral position gear selector # and reverse|Schaltgabel Neutral: Wähler # / Rückwärts
+Neutral position gear selector #-#|Schaltgabel Neutral: Wähler #-#
+Normalized cumulative charge when ignition is on|Ladung bei Zündung an (normiert)
+Normalized cumulative discharge from battery with engine off|Entladung bei Motor aus (normiert)
+Normalized cumulative discharge from battery with engine on|Entladung bei Motor an (normiert)
+Number of abnormal cc/sl transitions|Fehlerhafte Tempomat-/Limiter-Wechsel
+Number of injections|Anzahl Einspritzungen
+Number of starting #|Anzahl Startvorgänge #
+Number of warm-ups since diagnostic trouble codes cleared|Warmläufe seit Fehlerlöschung
+NV energy requirement|Energiebedarf (NV)
+O# sensor heating delay, upstream|O#-Sonde vor Kat: Heizverzögerung
+O# sensor heating resistance, downstream|O#-Sonde nach Kat: Heizwiderstand
+O# sensor heating resistance, upstream|O#-Sonde vor Kat: Heizwiderstand
+O# sensor voltage, downstream|O#-Sonde nach Kat: Spannung
+O# sensor voltage, rear|O#-Sonde hinten: Spannung
+O# sensor voltage, upstream|O#-Sonde vor Kat: Spannung
+Octane adjustment|Oktan-Anpassung
+Odometer|Kilometerstand
+Odometer (Instrument panel)|Kilometerstand (Tacho)
+Odometer #|Kilometerstand #
+Odometer in km|Kilometerstand in km
+Odometer reading at fourth-to-last warning|km-Stand bei viertletzter Warnung
+Odometer reading at last adaptation|km-Stand bei letzter Anpassung
+Odometer reading at last warning|km-Stand bei letzter Warnung
+Odometer reading at next-to-last warning|km-Stand bei vorletzter Warnung
+Odometer reading at third-to-last warning|km-Stand bei drittletzter Warnung
+Odometer reading four adaptations ago|km-Stand vor vier Anpassungen
+Odometer reading three adaptations ago|km-Stand vor drei Anpassungen
+Odometer reading two adaptations ago|km-Stand vor zwei Anpassungen
+Odometer, alternate|Kilometerstand (zweiter Wert)
+Odometer, brake module|Kilometerstand im Bremsensteuergerät
+Odometer, dashboard|Kilometerstand im Kombiinstrument
+Odometer, high resolution|Kilometerstand (fein)
+Odometer, mileage, HR|Kilometerstand (hochauflösend)
+Odometer, power steering module|Kilometerstand in der Lenkhilfe
+Oil dynamic average measurement|Ölstand: dynamischer Mittelwert
+Oil fill level|Ölfüllstand
+Oil last dynamic measurement|Ölstand: letzte dynamische Messung
+Oil level|Ölstand
+Oil level (max)|Ölstand Maximum
+Oil level (min)|Ölstand Minimum
+Oil level warning threshold|Ölstand: Warnschwelle
+Oil level, average dynamic value|Ölstand: dynamischer Durchschnitt
+Oil level, critical|Ölstand kritisch
+Oil level, maximum|Ölstand maximal
+Oil level, minimum|Ölstand minimal
+Oil level, static measured|Ölstand (statisch gemessen)
+Oil life remaining|Öl-Restlebensdauer
+Oil pressure|Öldruck
+Oil pressure actual|Öldruck Ist
+Oil pressure actual current|Öldruck-Stellstrom
+Oil pressure sensor-piston cooling nozzle switch, status|Schalter Kolbenkühldüsen: Status
+Oil pressure valve switch, control|Öldruckventil-Schalter: Ansteuerung
+Oil temp #|Öltemperatur #
+Oil temperature variant|Öltemperatur (Variante)
+Oil thermal wear|Öl: thermischer Verschleiß
+Open cam shaft angle at quantity control valve|Nockenwellenwinkel am Mengenventil
+Operating mode|Betriebsart
+Operating mode, selected|Gewählte Betriebsart
+Operating time, temperature range #|Betriebszeit im Temperaturbereich #
+Outdoor temperature, BCM|Außentemperatur (BCM)
+Output shaft #|Abtriebswelle #
+Outside temperature|Außentemperatur (Sensor)
+Outside temperature, system calculated|Außentemperatur (berechnet)
+Oxygen sensor # bank # ceramic temperature|Lambdasonde # Bank #: Keramiktemperatur
+Oxygen sensor # bank # lambda value|Lambdasonde # Bank #: Lambdawert
+Particle filter, field regeneration request status|Partikelfilter: Feld-Regenerationsanforderung
+Pass. compartment fan PWM value|Innenraumgebläse: PWM
+Passenger Door Ajar?|Beifahrertür offen
+PF differential pressure feedback EGR sensor voltage|DPF-Differenzdrucksensor (AGR): Spannung
+Pilot injection # duration|Voreinspritzung #: Dauer
+Pilot injection # start|Voreinspritzung #: Beginn
+Pilot injection # start position|Voreinspritzung #: Startposition
+Piston cooling nozzles, control|Kolbenkühldüsen: Ansteuerung
+Post-ignition status|Nachzündung: Status
+Post-injection # activation duration|Nacheinspritzung #: Ansteuerdauer
+Post-injection # duration|Nacheinspritzung #: Dauer
+Post-injection # start position|Nacheinspritzung #: Startposition
+Powertrain overall gear ratio|Gesamtübersetzung Antrieb
+Pressure sensor programming offset|Drucksensor: Offset
+Primary motor coil temperature|E-Motor: Wicklungstemperatur
+Primary motor inverter temperature|E-Motor: Umrichtertemperatur
+Primary motor inverter voltage|E-Motor: Umrichterspannung
+Primary motor speed|E-Motor: Drehzahl
+Primary motor torque|E-Motor: Drehmoment (primär)
+PSN_EDGE_REL_AD_CAM_SAVE_EX_#|Auslassnocke: Flanke gespeichert #
+Radiator fan actual duty|Kühlerlüfter: Ist-Ansteuerung
+Radiator fan commanded duty|Kühlerlüfter: Soll-Ansteuerung
+Radiator outlet coolant temperature commanded|Kühler-Austrittstemperatur Soll
+Radiator output coolant temp: actual|Kühler-Austrittstemperatur Ist
+Radiator temperature|Kühlertemperatur
+Rated drive torque|Nenn-Antriebsmoment
+Ratio between evaporated fuel mass from engine oil and base fuel mass needed, actual|Kraftstoffanteil aus Motoröl (Verhältnis), Ist
+Ratio between evaporated fuel mass from engine oil and base fuel mass needed, maximum|Kraftstoffanteil aus Motoröl (Verhältnis), Max
+Raw first byte of #E# # #|Rohbyte #E# # #
+Reached maximum temperature|Erreichte Höchsttemperatur
+Rear cat converter temperature, main catalytic converter model value|Hauptkat: Temperatur hinten (Modell)
+Rear deflector temperature|Ausströmer hinten: Temperatur
+Rear Left Door Ajar?|Tür hinten links offen
+Rear left flat tire indicator|Reifenpanne hinten links
+Rear left outer tire pressure|Reifendruck hinten links (außen)
+Rear left tire pressure diffusion indicator|Reifen hinten links: Druckverlust
+Rear left wheel speed|Raddrehzahl hinten links
+Rear left-hand wheel calibration|Radkalibrierung hinten links
+Rear Right Door Ajar?|Tür hinten rechts offen
+Rear right flat tire indicator|Reifenpanne hinten rechts
+Rear right outer tire pressure|Reifendruck hinten rechts (außen)
+Rear right tire pressure diffusion indicator|Reifen hinten rechts: Druckverlust
+Rear right wheel speed|Raddrehzahl hinten rechts
+Rear right-hand wheel calibration|Radkalibrierung hinten rechts
+Recirculation flap actual position|Umluftklappe: Ist-Stellung
+Recirculation flap fresh air threshold|Umluftklappe: Schwelle Frischluft
+Recirculation flap target position|Umluftklappe: Sollstellung
+Recirculation flap threshold|Umluftklappe: Schwellwert
+Recirculation motor set point|Umluftmotor: Sollwert
+Recycling flap position|Umluftklappe: Position
+Refrigerant circuit #-way solenoid valve|Kältemittelkreis: #-Wege-Ventil
+Refrigerant inlet temperature|Kältemittel: Temperatur Eintritt
+Refrigerant outlet temperature|Kältemittel: Temperatur Austritt
+Refrigerant pressure|Kältemitteldruck (Sensor)
+Refrigerant pressure sensor voltage|Kältemitteldruck-Sensor: Spannung
+Regeneration duration|Regenerationsdauer
+Regulation factor total|Regelfaktor gesamt
+Relative load value|Relative Last
+Requested brake torque, auxiliary system|Bremsmoment-Anforderung Zusatzsystem
+Requested torque, amount for auxiliary units|Drehmomentbedarf Nebenaggregate
+Result of crankcase ventilation test, fail|Kurbelgehäuseentlüftung: Test nicht bestanden
+Result of crankcase ventilation test, successful|Kurbelgehäuseentlüftung: Test bestanden
+Richness correction|Gemischkorrektur (Anreicherung)
+Richness correction value|Gemischkorrektur: Wert
+Richness correction, operating|Gemischkorrektur im Betrieb
+Richness regulation factor. bank #|Gemischregelfaktor Bank #
+Richness regulation gain|Gemischregelung: Verstärkung
+Richness regulation offset|Gemischregelung: Offset
+Richness regulation programming|Gemischregelung: Programmierung
+Richness regulation programming gain|Gemischregelung: Verstärkung gelernt
+Richness regulation programming offset|Gemischregelung: Offset gelernt
+Richness, adaptive operating|Gemisch adaptiv im Betrieb
+RL wheel speed|Raddrehzahl hinten links (Sensor)
+Road resistance|Fahrwiderstand
+RR wheel speed|Raddrehzahl hinten rechts (Sensor)
+Rv/lv button voltage|Tempomat-/Limiter-Tasten: Spannung
+Satellites, tracked|Satelliten empfangen
+Satellites, visible|Satelliten sichtbar
+SEG_AD_MMV_ER_H, #|Zylinder-Laufruhe hoch, Segment #
+SEG_AD_MMV_ER_L, #|Zylinder-Laufruhe niedrig, Segment #
+Selected gear|Gewählter Gang
+Sensor feed voltage #|Sensor-Versorgungsspannung #
+SENSOR SUPPLY no. # VOLTAGE|Sensorversorgung # Spannung
+Service regeneration current duration|Service-Regeneration: Dauer
+Service regeneration status|Service-Regeneration: Status
+Short term fuel trim bank #|Gemisch-Kurzzeitkorrektur Bank #
+Smoke limit|Rauchbegrenzung
+SOC variation battery modules|Ladestand-Unterschied der Batteriemodule
+Soot index|Rußindex
+Spark efficiency deviation at part load|Zündwirkungsgrad-Abweichung bei Teillast
+Specified idle RPM|Leerlauf-Solldrehzahl (Vorgabe)
+Specified torque clutch #|Kupplung #: Sollmoment
+Speed limiter|Geschwindigkeitsbegrenzer
+Speed limiter function|Begrenzer-Funktion
+Speed of front l/h wheel|Radgeschwindigkeit vorne links
+Speed of front r/h wheel|Radgeschwindigkeit vorne rechts
+Speed of rear l/h wheel|Radgeschwindigkeit hinten links
+Speed of rear r/h wheel|Radgeschwindigkeit hinten rechts
+Speed output|Abtriebsgeschwindigkeit
+Speedo index|Tacho-Index
+Stability control FUNCTION DEACTIVATED|Stabilitätsprogramm abgeschaltet
+Start/stop battery target voltage|Start-Stopp-Batterie: Zielspannung
+Start/stop battery total charge|Start-Stopp-Batterie: geladen gesamt
+Start/stop battery total discharge|Start-Stopp-Batterie: entladen gesamt
+Starting|Startvorgang
+Steering angle from the body module, actual value|Lenkwinkel (Karosserie)
+Steering shaft torque|Lenksäulen-Drehmoment
+Steering wheel angle|Lenkwinkel
+Steering wheel angle programming offset|Lenkwinkel: gelernter Offset
+Steering wheel angle sensor|Lenkwinkelsensor
+Steering wheel torque sensor #|Lenkmomentsensor #
+Stop signal switch|Bremslichtschalter
+Stop warning light|STOP-Warnleuchte
+Sump oil temperature measured|Ölwannen-Temperatur (gemessen)
+Sunshine|Sonneneinstrahlung
+Supplier number|Lieferantennummer
+Supply voltage, ECU|Versorgungsspannung (ECU)
+Synchronous position side a gear selector # and neutral|Synchronposition Seite A: Wähler # / Neutral
+Synchronous position side a gear selector # and reverse|Synchronposition Seite A: Wähler # / Rückwärts
+Synchronous position side a gear selector #-#|Synchronposition Seite A: Wähler #-#
+Synchronous position side b gear selector # and neutral|Synchronposition Seite B: Wähler # / Neutral
+Synchronous position side b gear selector # and reverse|Synchronposition Seite B: Wähler # / Rückwärts
+Synchronous position side b gear selector #-#|Synchronposition Seite B: Wähler #-#
+Tank fill level diagnostic reference value|Tankinhalt: Diagnose-Referenz
+Target speed|Soll-Geschwindigkeit
+TCO_#_ST|Kühlmitteltemp. Status #
+TCO_#_SYS|Kühlmitteltemp. System #
+Temperature after evaporator|Temperatur nach Verdampfer
+Temperature inside car|Temperatur im Innenraum
+Temperature range|Temperaturbereich
+Temperature range average|Temperaturbereich Mittelwert
+Temperature range, maximum|Temperaturbereich Maximum
+Temperature range, minimum|Temperaturbereich Minimum
+Temperature sensor #|Temperatursensor #
+Temperature. COOLING SYSTEM TRACTION BATTERY|Kühlung Antriebsbatterie: Temperatur
+Terminal # feedback|Klemme #: Rückmeldung
+Terminal # status|Klemme #: Status
+Test result #|Testergebnis #
+Throttle angle, actual|Drosselklappenwinkel Ist
+Throttle angle, desired|Drosselklappenwinkel Soll
+Throttle control trim angle, learned|Drosselklappe: gelernter Trimmwinkel
+Throttle inlet pressure|Druck vor Drosselklappe
+Throttle inlet pressure sensor voltage|Drucksensor vor Drosselklappe: Spannung
+Throttle inlet pressure, desired|Druck vor Drosselklappe Soll
+Throttle limits programming|Drosselklappen-Grenzen programmiert
+Throttle low stop, programmed|Drosselklappe: unterer Anschlag
+Throttle position, measured|Drosselklappenstellung gemessen
+Throttle position, reference|Drosselklappenstellung Referenz
+Throttle position, track #|Drosselklappenstellung Spur #
+Throttle regulator nominal value|Drosselklappenregler: Sollwert
+Throttle safe mode value, programmed|Drosselklappe: Notlaufwert
+Throttle valve adapter position|Drosselklappen-Steller: Position
+Throttle voltage, track #|Drosselklappen-Spannung Spur #
+Time since engine start|Zeit seit Motorstart
+Time since last oil change|Zeit seit letztem Ölwechsel
+Time since last regeneration|Zeit seit letzter Regeneration
+Timing angle retardation cylinder #|Zündwinkel-Spätverstellung Zylinder #
+Timing deviation after chain replacement, exhaust bank #|Steuerzeit-Abweichung nach Kettentausch, Auslass #
+Timing deviation after chain replacement, intake bank #|Steuerzeit-Abweichung nach Kettentausch, Einlass #
+Timing deviation after other repairs, intake bank #|Steuerzeit-Abweichung nach Reparatur, Einlass #
+Timing deviation current value exhaust bank #|Steuerzeit-Abweichung aktuell, Auslass #
+Timing deviation current value intake bank #|Steuerzeit-Abweichung aktuell, Einlass #
+Tire pressure monitoring available|Reifendruckkontrolle vorhanden
+Tire pressure warning|Reifendruck-Warnung
+Tire pressure, rear left inner|Reifendruck hinten links innen
+Tire pressure, rear right inner|Reifendruck hinten rechts innen
+Tire temperature|Reifentemperatur
+Top dead center sensor signal|OT-Geber-Signal
+Torque converter line pressure|Wandler-Leitungsdruck
+Torque converter lockup clutch status|Wandlerüberbrückungskupplung: Status
+Torque converter slip|Wandlerschlupf
+Torque converter: torque loss|Wandler: Drehmomentverlust
+Torque increase request from ESP|Momentanhebung durch ESP
+Torque into torque converter|Drehmoment in den Wandler
+Torque into torque converter, variant #|Drehmoment in den Wandler, Variante #
+Torque limit|Drehmomentgrenze
+Torque limitation|Drehmoment-Begrenzung aktiv
+Torque loss adaptation at idle|Momentverlust-Lernwert Leerlauf
+Torque loss adaptation, A/C compressor|Momentverlust-Lernwert Klimakompressor
+Torque loss adaptation, A/C compressor + gear engaged|Momentverlust-Lernwert Klima + Gang
+Torque loss adaptation, gear engaged|Momentverlust-Lernwert Gang eingelegt
+Torque reduction due to exhaust temperature|Momentreduzierung wegen Abgastemperatur
+Torque reduction request from ESP|Momentreduzierung durch ESP
+Torque request|Drehmoment-Anforderung
+Torque set point programming|Drehmoment-Sollwert programmiert
+Torque, applied|Anliegendes Drehmoment
+Torque, requested|Angefordertes Drehmoment
+Torquemeter correction, adaptive|Drehmomentmesser: Korrektur
+Torquemeter value, programmed|Drehmomentmesser: Programmwert
+Total distance travelled in km|Gesamtstrecke in km
+Total distance, lifetime|Gesamtstrecke (Lebenszeit)
+Total drive time|Gesamtfahrzeit
+Total misfire count|Fehlzündungen Gesamtzähler
+Toxicity sensor|Luftgütesensor
+TPMS available?|RDKS vorhanden
+Traction battery voltage, alternate|Traktionsbatterie: Spannung (2. Wert)
+Traction control|Traktionskontrolle
+Traction control function|Traktionskontrolle: Funktion
+Traction control function deactivated|Traktionskontrolle abgeschaltet
+Traction control on/off button|Traktionskontrolle: Taste
+Traction motor speed|Antriebsmotor: Drehzahl
+Trajectory control|Fahrspurregelung
+Trajectory control function|Fahrspurregelung: Funktion
+Transfer case fluid temperature|Verteilergetriebe: Öltemperatur
+Transition from LPG mode to petrol mode|Wechsel Autogas → Benzin
+Transition from petrol mode to LPG mode|Wechsel Benzin → Autogas
+Transmission fluid fluid quality|Getriebeöl: Qualität
+Transmission fluid temperature, calculated|Getriebeöl-Temperatur (berechnet)
+Transmission fluid temperature, modeled maximum reached|Getriebeöl: höchste Modelltemperatur
+Transmission fluid temperature, variant #|Getriebeöl-Temperatur, Variante #
+Transmission gear|Getriebe: Gang
+Transmission gear ratio|Getriebe: Übersetzung
+Transmission input shaft speed|Getriebe-Eingangswelle: Drehzahl
+Transmission input speed|Getriebe-Eingangsdrehzahl
+Transmission mode button position|Getriebe-Modusschalter: Stellung
+Transmission odometer|Kilometerstand im Getriebe
+Transmission oil temperature|Getriebeöltemperatur
+Transmission output shaft speed|Getriebe-Ausgangswelle: Drehzahl
+Transmission output speed|Getriebe-Ausgangsdrehzahl
+Transmission part # pressure actual|Getriebe Teil #: Druck Ist
+Transmission part # pressure commanded|Getriebe Teil #: Druck Soll
+Transmission part # valve current actual|Getriebe Teil #: Ventilstrom Ist
+Transmission part # valve current commanded|Getriebe Teil #: Ventilstrom Soll
+Transmission pressure, commanded|Getriebe: Solldruck
+Transmission temperature|Getriebetemperatur
+Transmitted throttle position value|Übermittelte Drosselklappenstellung
+Transverse accel programming offset|Querbeschleunigung: Offset
+Transverse acceleration|Querbeschleunigung (Sensor)
+Trip distance|Fahrtstrecke
+Trunk Ajar?|Heckklappe offen
+Turbine actuator # bank # activation|Turbo-Steller # Bank #: Ansteuerung
+Turbine actuator # bank #: activation|Turbo-Steller # Bank #: Aktivierung
+Turbo boost|Turbo-Ladedruck
+Turbo inlet pressure|Druck vor Turbo
+Turbo position set point|Turbo: Sollstellung
+Turbo wastegate valve position|Wastegate-Ventilstellung
+Tyre pressure warning system|Reifendruck-Warnsystem
+Upper adapted coupling point clutch # from slip adaptation|Kupplung #: oberer Koppelpunkt (Schlupf)
+Upper adapted coupling point K# from macro slip path adaptation|K#: oberer Koppelpunkt (Makroschlupf)
+Upstream o# sensor heating|Heizung O#-Sonde vor Kat
+Usable battery charge|Nutzbare Batterieladung
+Vacuum pump ageing counter|Vakuumpumpe: Alterungszähler
+Vacuum sensor circuit|Unterdrucksensor-Kreis
+Valve lift system, result of last switch, intake|Ventilhub-System: letzte Umschaltung Einlass
+Valve lift system, valve lift, exhaust|Ventilhub-System: Hub Auslass
+Valve lift system, valve lift, intake|Ventilhub-System: Hub Einlass
+Valve timing, the difference between the, actual and the set angle|Ventilsteuerung: Abweichung Soll/Ist
+Variable geometry turbo duty cycle|VTG-Turbolader: Tastverhältnis
+Variable valve timing, intake, bank #, regulation|Variable Ventilsteuerung Einlass Bank #: Regelung
+Variable valve timing, intake, bank #, switch on|Variable Ventilsteuerung Einlass Bank #: Einschalten
+Vehicle battery B current|Fahrzeugbatterie B: Strom
+Vehicle battery B voltage|Fahrzeugbatterie B: Spannung
+Vehicle battery current|Fahrzeugbatterie: Strom
+Vehicle fuel rate|Fahrzeug-Kraftstoffverbrauch
+Vehicle lateral acceleration, raw value|Fahrzeug-Querbeschleunigung (roh)
+Vehicle odometer|Fahrzeug-Kilometerstand
+Vehicle speed|Geschwindigkeit
+Vehicle speed displayed|Angezeigte Geschwindigkeit
+Vehicle speed from transmission|Geschwindigkeit laut Getriebe
+Vehicle speed multiplexed information|Geschwindigkeit (Bus-Information)
+Vehicle speed unit|Tempo-Einheit
+Vehicle speed, high resolution|Geschwindigkeit (fein)
+Vehicle status|Fahrzeugstatus
+Voltage variation battery modules|Spannungsunterschied der Batteriemodule
+Volume fuel, desired|Einspritzvolumen Soll
+Warm-ups since DTC clear|Warmläufe seit Löschen
+Warning light|Warnleuchte
+Wastegate control|Wastegate-Regelung
+Wastegate duty cycle|Wastegate: Tastverhältnis (Soll)
+Water pump command|Wasserpumpe: Befehl
+Wear index|Verschleißindex
+With swirl flap|Mit Drallklappe
+Yaw acceleration, raw value|Gierbeschleunigung (roh)
+Yaw rate|Gierrate

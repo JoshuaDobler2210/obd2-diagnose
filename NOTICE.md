@@ -10,6 +10,15 @@ Renault, Dacia-Dokker),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Gekürzt, umbenannt und ins Deutsche übertragen.
 Diese beiden Abschnitte stehen ebenfalls unter CC BY-SA 4.0.
 
+**Messwert-Datenbank** (`values-data.js`): erzeugt mit `tools/build-values.js` aus den Signalbeschreibungen von
+[OBDb](https://github.com/OBDb) (volkswagen-t6-transporter, volkswagen-transporter, volkswagen-golf, volkswagen-passat,
+dacia-dokker, ford-focus, ford-transit, ford-fiesta, mercedes-benz-c-class),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Gefiltert, ins Deutsche übertragen und
+Einheiten umgerechnet. `values-data.js` und `tools/namen-de.txt` stehen ebenfalls unter CC BY-SA 4.0.
+
+**T6 Komfort-Schalter** (`T6_SWITCHES` in `data.js`): Kanalnummern und Werte aus den VCDS-Anleitungen auf
+[vag-coding.net](https://vag-coding.net) (nur Fakten).
+
 ## Protokollwissen (nur Fakten, kein Programmcode übernommen)
 
 - [TBK/vag-tool](https://github.com/TBK/vag-tool) (MIT): VW TP2.0, Steuergeräteadressen

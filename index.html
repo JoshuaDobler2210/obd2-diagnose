@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>OBD2 Diagnose</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--fg:#17202b;--mut:#5d6875;--line:#dde1e6;--acc:#1462c4;--red:#c0272d;--amb:#a86400;--grn:#1d7a43;--hi:#eef4fd}
-@media(prefers-color-scheme:dark){:root{--bg:#11151a;--card:#1a2028;--fg:#e8ecf1;--mut:#9aa5b1;--line:#2c343f;--acc:#5aa2f5;--red:#ff6b70;--amb:#f0b04a;--grn:#55c983;--hi:#1d2836}}
+:root{--series:#1462c4;--bg:#f4f5f7;--card:#fff;--fg:#17202b;--mut:#5d6875;--line:#dde1e6;--acc:#1462c4;--red:#c0272d;--amb:#a86400;--grn:#1d7a43;--hi:#eef4fd}
+@media(prefers-color-scheme:dark){:root{--series:#3987e5;--bg:#11151a;--card:#1a2028;--fg:#e8ecf1;--mut:#9aa5b1;--line:#2c343f;--acc:#5aa2f5;--red:#ff6b70;--amb:#f0b04a;--grn:#55c983;--hi:#1d2836}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -51,6 +51,27 @@ ul,ol{margin:4px 0;padding-left:22px}
 .val span{display:block;font-size:.8rem;color:var(--mut);line-height:1.25}
 .val b{font-size:1.35rem;font-variant-numeric:tabular-nums}
 .val small{color:var(--mut);margin-left:4px}
+button.val{display:block;text-align:left;width:100%;background:var(--card);color:var(--fg);min-width:0}
+.val.alarm{border:2px solid var(--red)}
+.cockpit b{font-size:1.9rem}
+.spark{display:block;width:100%;height:30px;margin-top:4px}
+.spark path,#valChart path.line{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips button{font-size:.85rem;padding:5px 10px;border-radius:20px}
+.vrow{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line)}
+.vrow .open{flex:1;min-width:0;display:flex;justify-content:space-between;gap:10px;border:0;border-radius:0;background:none;text-align:left;padding:8px 2px;font-size:.9rem}
+.vrow .open b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vrow .star{border:0;background:none;font-size:1.3rem;padding:6px 8px;color:var(--acc)}
+.verdict{display:flex;gap:10px;align-items:center;font-size:1.2rem;font-weight:700;margin:12px 0 6px}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem}
+.dot.l1{background:var(--grn)}.dot.l2{background:var(--amb)}.dot.l3{background:var(--red)}
+#valChart{display:block;width:100%;height:auto;touch-action:none}
+#valChart .grid-line{stroke:var(--line);stroke-width:1}
+#valChart .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4}
+#valChart text{fill:var(--mut);font-size:11px}
+#valChart circle{fill:var(--series);stroke:var(--card);stroke-width:2}
+.hero{font-size:2.4rem;font-weight:700;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
+.hero small{font-size:1rem;color:var(--mut);font-weight:400;margin-left:6px}
+#valAlarm input{width:5.2em}
 .tip{background:var(--hi);border-radius:8px;padding:9px;margin:10px 0 4px}
 .banner{background:var(--amb);color:#000;border-radius:8px;padding:9px;margin-top:8px;font-weight:600}
 a{color:var(--acc)}
@@ -105,6 +126,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <p class="mut">Demo-Werte sind erfunden. Änderungen im Demo-Modus werden nicht gespeichert.</p>
     </details>
   </div>
+  <div class="card">
+    <h2>Auto-Check</h2>
+    <p class="mut">Ein Knopf: Fehler aller Steuergeräte, HU-Bereitschaft, Temperatur und Batterie, mit Ampel-Ergebnis.</p>
+    <button class="p" data-do="autoCheck" data-need>Auto-Check starten</button>
+    <div id="checkOut"></div>
+  </div>
   <div class="card" id="carCard">
     <h2>Fahrzeug</h2>
     <dl id="carInfo" hidden></dl>
@@ -115,7 +142,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <ol>
       <li><b>Verbinden</b> mit Zündung an.</li>
       <li><b>Fehler</b>: schnell auslesen oder alle Steuergeräte.</li>
-      <li><b>Live</b>: Messwerte, Sprit-Coach, Warnungen, HUD.</li>
+      <li><b>Live</b>: Cockpit, alle Werte deines Autos, Sprit-Coach, Warnungen, HUD.</li>
       <li><b>Codieren</b>: ändern nur mit Sicherung, jederzeit zurücksetzbar.</li>
       <li><b>Mehr</b>: Gebrauchtwagen-Check, Datenforscher, Protokoll.</li>
     </ol>
@@ -159,6 +186,19 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div id="banner"></div>
   </div>
   <div class="card">
+    <h2>Cockpit</h2>
+    <div class="grid cockpit" id="cockpit"></div>
+    <p class="mut" id="cockpitHint">Deine Lieblingswerte, groß mit Verlauf. Tippe auf einen Messwert oder nimm eine Vorlage:</p>
+    <div class="chips">
+      <button data-do="preset" data-p="temp">+ Temperaturen</button>
+      <button data-do="preset" data-p="dpf">+ Partikelfilter</button>
+      <button data-do="preset" data-p="batt">+ Batterie</button>
+      <button data-do="preset" data-p="gear">+ Getriebe</button>
+      <button data-do="preset" data-p="power">+ Leistung</button>
+      <button data-do="preset" data-p="none">Leeren</button>
+    </div>
+  </div>
+  <div class="card">
     <h2>Sprit-Coach</h2>
     <div class="grid" id="coachGrid"></div>
     <p class="tip" id="tip">Live starten, dann rechnet der Coach mit.</p>
@@ -170,6 +210,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="card">
     <h2>Messwerte</h2>
     <div class="grid" id="values"><p class="mut">Noch keine Werte.</p></div>
+  </div>
+  <div class="card">
+    <h2>Alle Werte deines Autos</h2>
+    <p class="mut" id="dbInfo"></p>
+    <div class="row">
+      <button class="p" data-do="scanValues" data-need id="scanBtn">Prüfen, was mein Auto liefert</button>
+      <button data-do="refreshValues" data-need id="refreshBtn" hidden>Aktualisieren</button>
+    </div>
+    <input type="search" id="valSearch" placeholder="Wert suchen, z. B. Öl oder Reifen" aria-label="Wert suchen" hidden>
+    <div id="found"></div>
   </div>
   <div class="card">
     <h2>Aufzeichnen & Messen</h2>
@@ -301,7 +351,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </details>
   <details class="card">
     <summary>Über & Quellen</summary>
-    <p class="mut">Private App. Sie sendet keine Fahrzeugdaten ins Internet. Fehlertexte, Adressen und Protokolle aus offenen Quellen – siehe <a href="NOTICE.md" target="_blank" rel="noopener">NOTICE</a>.</p>
+    <p class="mut">Private App. Sie sendet keine Fahrzeugdaten ins Internet. Fehlertexte, Adressen, Protokolle und Messwert-Definitionen (OBDb, CC BY-SA 4.0) aus offenen Quellen – siehe <a href="NOTICE.md" target="_blank" rel="noopener">NOTICE</a>.</p>
   </details>
 </section>
 </main>
@@ -315,7 +365,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </nav>
 
 <div id="hudview" hidden>
-  <div class="face"><div class="big" id="hudSpeed">–</div><div>km/h</div><div class="mid" id="hudRpm">–</div><div class="mid" id="hudTemp">–</div></div>
+  <div class="face"><div class="big" id="hudSpeed">–</div><div>km/h</div><div class="mid" id="hudRpm">–</div><div class="mid" id="hudTemp">–</div><div id="hudPins"></div></div>
   <div class="row"><button data-do="hudMirror">Spiegeln</button><button data-do="hud">Schließen</button></div>
 </div>
 
@@ -326,12 +376,30 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </form>
 </dialog>
 
+<dialog id="valDlg">
+  <h2 id="valName"></h2>
+  <p class="hero"><span id="valNow">–</span><small id="valUnit"></small></p>
+  <p class="mut" id="valRange"></p>
+  <svg id="valChart" viewBox="0 0 320 140" role="img" aria-label="Verlauf"></svg>
+  <div class="row" id="valAlarm">
+    <label>Warnen über <input id="valHi" inputmode="decimal" size="6"></label>
+    <label>unter <input id="valLo" inputmode="decimal" size="6"></label>
+  </div>
+  <p class="mut" id="valSrc"></p>
+  <div class="row">
+    <button data-do="pin" id="valPin">☆ Ins Cockpit</button>
+    <button data-do="valClose" class="p" autofocus>Fertig</button>
+  </div>
+</dialog>
+
 <script src="codes.js"></script>
 <script src="dtc-en.js"></script>
 <script src="obd.js"></script>
 <script src="diag.js"></script>
 <script src="data.js"></script>
 <script src="dtc.js"></script>
+<script src="values-data.js"></script>
+<script src="values.js"></script>
 <script src="sim.js"></script>
 <script src="app.js"></script>
 </body>

@@ -47,6 +47,18 @@ const u16 = d => d[0] * 256 + d[1];
 // [Name, Einheit, Umrechnung, live?]  live = false: nur für Prüfungen, nicht in der Live-Ansicht
 const PIDS = {
   0x04: ['Motorlast', '%', d => d[0] / 2.55], 0x05: ['Kühlmittel', '°C', d => d[0] - 40],
+  0x08: ['Trimm kurz B2', '%', d => d[0] / 1.28 - 100], 0x09: ['Trimm lang B2', '%', d => d[0] / 1.28 - 100],
+  0x0A: ['Kraftstoffdruck', 'kPa', d => d[0] * 3], 0x22: ['Raildruck (relativ)', 'kPa', d => u16(d) * 0.079],
+  0x2C: ['AGR Soll', '%', d => d[0] / 2.55], 0x2D: ['AGR Abweichung', '%', d => d[0] / 1.28 - 100],
+  0x3D: ['Katalysatortemperatur B2 S1', '°C', d => u16(d) / 10 - 40], 0x3E: ['Katalysatortemperatur B1 S2', '°C', d => u16(d) / 10 - 40],
+  0x43: ['Absolute Last', '%', d => u16(d) / 2.55], 0x44: ['Lambda Soll', '', d => u16(d) * 2 / 65536],
+  0x45: ['Drosselklappe relativ', '%', d => d[0] / 2.55], 0x47: ['Drosselklappe B', '%', d => d[0] / 2.55],
+  0x4A: ['Gaspedal E', '%', d => d[0] / 2.55], 0x4C: ['Drosselklappe Soll', '%', d => d[0] / 2.55],
+  0x52: ['Ethanol im Kraftstoff', '%', d => d[0] / 2.55], 0x59: ['Raildruck absolut', 'bar', d => u16(d) / 10],
+  0x5A: ['Gaspedal relativ', '%', d => d[0] / 2.55], 0x5B: ['Hybridbatterie Rest', '%', d => d[0] / 2.55],
+  0x5D: ['Einspritzzeitpunkt', '°', d => u16(d) / 128 - 210], 0x61: ['Drehmoment gewünscht', '%', d => d[0] - 125],
+  0x62: ['Drehmoment aktuell', '%', d => d[0] - 125], 0x63: ['Drehmoment Referenz', 'Nm', u16, false],
+  0x84: ['Krümmer-Oberflächentemperatur', '°C', d => d[0] - 40],
   0x06: ['Trimm kurz B1', '%', d => d[0] / 1.28 - 100], 0x07: ['Trimm lang B1', '%', d => d[0] / 1.28 - 100],
   0x0B: ['Saugrohrdruck', 'kPa', d => d[0]], 0x0C: ['Drehzahl', '1/min', d => u16(d) / 4],
   0x0D: ['Tempo', 'km/h', d => d[0]], 0x0E: ['Zündwinkel', '°', d => d[0] / 2 - 64],

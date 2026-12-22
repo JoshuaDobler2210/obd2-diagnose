@@ -204,9 +204,6 @@ const CATALOG = [
   t6('Öltemperatur im Tacho-Display (MFA)', 'tool', 'Kombiinstrument (17), lange Codierung, Byte 10 Bit 1 – nur bei passender MFA, für T6 nicht bestätigt. In der App zeigt „Live“ die Öltemperatur auf dem Handy.'),
   t6('Nadeltest beim Zündung-an', 'tool', 'Kombiinstrument (17): Anpassung „Staging“ bzw. „indicator_celebration“ aktivieren.'),
   t6('Fenster/Dach per Funkschlüssel schließen', 'tool', 'Zentralelektrik (09), lange Codierung Byte 3 Bit 5.'),
-  t6('Automatisch verriegeln ab 15 km/h', 'tool', 'Zentralelektrik (09): Anpassung Kanal 03 = 1 oder Byte 0 Bit 4.'),
-  t6('Automatisch entriegeln beim Zündschlüsselziehen', 'tool', 'Zentralelektrik (09): Kanal 04 = 1 oder Byte 0 Bit 3.'),
-  t6('Nur Fahrertür öffnen (selektiv)', 'tool', 'Zentralelektrik (09): Kanal 06 = 1 oder Byte 0 Bit 0.'),
   t6('Coming-Home / Leaving-Home', 'tool', 'Zentralelektrik (09), Byte 10 Bit 1 und 2.'),
   t6('Kurvenlicht über Nebelscheinwerfer', 'tool', 'Zentralelektrik (09), Byte 12 Bit 4 und Byte 14 Bit 7.'),
   t6('Warnblinken bei Notbremsung', 'tool', 'Zentralelektrik (09), Byte 12 Bit 3 (Bremslicht) und Bit 4 (Blinker).'),
@@ -238,7 +235,14 @@ const T6_STARTSTOP = [
   { key: 'bat', label: 'Methode 2: Batterieregelung (61), Kanal 15', mod: TP(0x61, 'Batterieregelung'), channel: 15, factory: [0x10], off: [0x3D], login: null }
 ];
 
-const api = { VEHICLES, decodeVin, VW_UDS, VW_TP20, FORD, MERCEDES, CITAN, GENERIC, moduleList, LIVE, ODO, WEAK, SERVICE, CATALOG, T6_STARTSTOP };
+// Ein/Aus-Schalter: Anpassungskanäle der Zentralelektrik laut vag-coding.net (an keinem Auto getestet)
+const T6_SWITCHES = [
+  ['Automatisch verriegeln ab 15 km/h', 3, 'transporter-t6-automatic-door-locks'],
+  ['Automatisch entriegeln beim Schlüsselabziehen', 4, 'transporter-t6-automatic-door-unlocking'],
+  ['Erst nur die Fahrertür entriegeln', 6, 'transporter-t6-selective-door-unlocking']
+].map(([label, channel, page]) => ({ label, channel, url: `${T6URL}${page}/`, mod: TP(0x09, 'Zentralelektrik (Bordnetz)') }));
+
+const api = { VEHICLES, decodeVin, VW_UDS, VW_TP20, FORD, MERCEDES, CITAN, GENERIC, moduleList, LIVE, ODO, WEAK, SERVICE, CATALOG, T6_STARTSTOP, T6_SWITCHES };
 if (typeof module !== 'undefined') module.exports = api;
 else Object.assign(window, api);
 })();

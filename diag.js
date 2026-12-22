@@ -61,9 +61,10 @@ function parseKwpIdent(r) {
     if (d[16] === 3 && d.length >= 26) {
       out.codingRaw = d.slice(17, 20);
       out.coding = ((d[17] << 16) | (d[18] << 8) | d[19]) & 0x7FFFFF;
-      out.wsc = d.slice(20, 26);
     }
   }
+  // Werkstattcode steht im festen Feld dahinter – auch bei Geräten mit langer Codierung
+  if (d.length >= 26) out.wsc = d.slice(20, 26);
   out.system = ascii(d.slice(26, 46));
   return out;
 }
@@ -455,6 +456,34 @@ class Diag {
     return hits;
   }
 
+  // Messwerte aus der Datenbank lesen (nur lesen). Befehle: { mod, din, request }
+  async readValues(commands, onData, onProgress = () => {}) {
+    const silent = new Map(); // Steuergeräte, die gar nicht antworten, nach 3 Versuchen überspringen
+    let link = null, current = '', done = 0;
+    try {
+      for (const c of commands) {
+        this.check();
+        onProgress(++done, commands.length);
+        if ((silent.get(c.mod.req) || 0) >= 3) continue;
+        try {
+          const key = `${c.mod.req}/${c.din}`;
+          if (key !== current) {
+            if (link) await link.close();
+            link = this.link(c.mod); await link.open(); current = key;
+            if (c.din) await link.request([0x10, parseInt(c.din, 16)]).catch(e => { if (!(e instanceof Nrc || e instanceof NoAnswer)) throw e; });
+          }
+          const reply = await link.request(c.request);
+          silent.set(c.mod.req, -Infinity);
+          if (c.request.slice(1).every((b, i) => reply[i + 1] === b)) onData(c, reply.slice(c.request.length));
+        } catch (e) {
+          if (e instanceof NoAnswer) silent.set(c.mod.req, (silent.get(c.mod.req) || 0) + 1);
+          else if (e instanceof Nrc) silent.set(c.mod.req, -Infinity);
+          else throw e;
+        }
+      }
+    } finally { if (link) await link.close(); }
+  }
+
   // ---------- Vor jeder Änderung: Fahrzeug muss stehen ----------
   async requireStill() {
     await this.restore();
@@ -523,7 +552,7 @@ class Diag {
     } finally { await a.link.close(); }
   }
 
-  async writeAdapt(mod, channel, value, { login, journal = true, vin } = {}) {
+  async writeAdapt(mod, channel, value, { login, journal = true, vin, expect } = {}) {
     this.guard(mod);
     if (!Number.isInteger(value) || value < 0 || value > 0xFFFF) throw new Error('Wert muss zwischen 0 und 65535 liegen.');
     await this.requireStill();
@@ -533,6 +562,7 @@ class Diag {
     try {
       old = this.adaptValue(await a.read());
       if (old === value) { await a.exit(); return { unchanged: true, old, value }; }
+      if (expect && !expect.includes(old)) throw new Error(`Kanal ${channel} hat den Wert ${old} – das passt nicht zu diesem Schalter. Nichts geändert.`);
       const { wsc } = await this.kwpIdent(a.link);
       if (!wsc) throw new Error('Werkstattcode nicht lesbar – Speichern nicht möglich. Nichts geändert.');
       if (journal) entry = this.journal.add({ type: 'adapt', mod: pickMod(mod), channel, before: old, after: value, login, vin });

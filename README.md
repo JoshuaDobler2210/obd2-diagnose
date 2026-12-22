@@ -19,9 +19,10 @@ Android und PC: Chrome oder Edge. Am PC geht auch USB.
 
 | Tab | Inhalt |
 |---|---|
+| Start | Verbinden, **Auto-Check** (ein Knopf, Ampel-Ergebnis) |
 | Fehler | Codes mit deutscher Erklärung und Prüfschritten, Zustand beim Fehler, HU/AU-Bereitschaft, Selbsttest-Werte, alle Steuergeräte (VW, Ford, Mercedes, Citan), Tiefensuche, Löschen, Bericht teilen |
-| Live | Messwerte inkl. Herstellerwerte (VW, Ford, Mercedes; Citan aus Renault-Daten), Sprit-Coach, Sprachwarnungen, HUD, Aufzeichnung (CSV), 0–100, Batterietest |
-| Codieren | T6 Start-Stopp, VW-Anpassung und Codierung, UDS-Werte, „Meine Änderungen“ mit Zurücksetzen |
+| Live | **Cockpit** (eigene Werte groß, mit Verlauf und Diagramm), eigene Warnschwellen, **Alle Werte deines Autos** (Datenbank-Suchlauf mit Suche und Kategorien), Messwerte inkl. Herstellerwerte (VW, Ford, Mercedes; Citan aus Renault-Daten), Ladedruck und Leistung, Sprit-Coach, Sprachwarnungen, HUD, Aufzeichnung (CSV), 0–100, Batterietest |
+| Codieren | T6 Start-Stopp und Komfort-Schalter, VW-Anpassung und Codierung, UDS-Werte, „Meine Änderungen“ mit Zurücksetzen |
 | Mehr | Gebrauchtwagen-Check, Datenforscher und Komplettsicherung, Expertenkonsole, Neustart, Schwachstellen, Service, Protokoll |
 
 ## Schutzregeln
@@ -34,9 +35,12 @@ Android und PC: Chrome oder Edge. Am PC geht auch USB.
 ## Stand
 
 **Noch nicht mit echtem Adapter oder Auto getestet**, nur gegen den eingebauten Simulator (`sim.js`).
+Die Messwert-Datenbank stammt von Freiwilligen: Welche Werte ein Auto wirklich beantwortet, zeigt erst „Prüfen,
+was mein Auto liefert“, und ob jeder Wert stimmt, sollte man an bekannten Größen gegenprüfen.
 Besonders die *lange Anpassung* (T6 Start-Stopp) ist experimentell: Sie speichert nur, wenn Lesen und Test
 genau zum erwarteten Wert passen. Wenn etwas nicht klappt: „Mehr → Protokoll → Kopieren“.
 
 ## Entwickeln
 
-`node test.js` (keine Abhängigkeiten). Quellen und Lizenzen: [NOTICE.md](NOTICE.md)
+`node test.js` (keine Abhängigkeiten). Die Datenbank neu bauen: OBDb-Repositorys nebeneinander klonen, dann
+`node tools/build-values.js <Ordner>`. Quellen und Lizenzen: [NOTICE.md](NOTICE.md)

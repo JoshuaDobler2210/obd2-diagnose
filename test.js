@@ -320,6 +320,75 @@ test('Sicherungen exportieren und wieder einlesen', () => {
   assert.throws(() => b.merge('x'), /Sicherungsdatei/);
 });
 
+// ---------- Messwert-Datenbank ----------
+const V = require('./values.js');
+const find = (set, id) => V.commands(set).flatMap(c => c.signals).find(s => s.id === id);
+
+test('Datenbank: Umrechnung, Vorzeichen, Ein/Aus, ungültige Werte', () => {
+  const battery = find('vw-t6', '710-222A07-0-16');
+  assert.strictEqual(battery.name, 'Batteriespannung');
+  assert.strictEqual(battery.unit, 'V');
+  assert.strictEqual(V.decode(battery, [0x20, 0xD0]), 12.4); // 8400 / 1000 + 4
+  assert.strictEqual(V.decode(battery, [0x00, 0x00]), null); // Rohwert 0 = kein Wert
+  assert.strictEqual(V.decode(battery, [0x20]), null); // Antwort zu kurz
+  const odo = find('vw-t6', '714-2202BD-48-24');
+  assert.strictEqual(V.decode(odo, [0, 0, 0, 0, 0, 0, 0x02, 0xC8, 0x45]), 182341);
+  assert.strictEqual(V.decode(odo, [0, 0, 0, 0, 0, 0, 0xFF, 0xFF, 0xFF]), null);
+  const bit = { bix: 6, len: 1, opt: { cv: 'offon' } };
+  assert.strictEqual(V.decode(bit, [0x02]), 'an');
+  assert.strictEqual(V.decode(bit, [0x00]), 'aus');
+  assert.strictEqual(V.decode({ bix: 0, len: 16, opt: { l: 1, s: 1 } }, [0xFE, 0xFF]), -2); // niederwertiges Byte zuerst
+  assert.strictEqual(V.decode({ bix: 0, len: 8, opt: { cv: 'F', hi: 600 } }, [212]), 100);
+  assert.strictEqual(V.decode({ bix: 0, len: 8, opt: { hi: 100 } }, [101]), null);
+});
+
+test('Datenbank: jede Marke hat Werte mit deutschen Namen, Fahrzeugwahl passt', () => {
+  assert.strictEqual(V.setKey('vw-t6', 'vw'), 'vw-t6');
+  assert.strictEqual(V.setKey('mb-citan', 'mercedes'), 'citan');
+  assert.strictEqual(V.setKey('mb-vito', 'mercedes'), 'mercedes');
+  assert.strictEqual(V.setKey('other', 'other'), null);
+  for (const [set, min] of [['vw-t6', 450], ['vw', 500], ['citan', 250], ['ford', 350], ['mercedes', 20]]) {
+    const cmds = V.commands(set), signals = cmds.flatMap(c => c.signals);
+    assert.ok(signals.length >= min, `${set}: ${signals.length}`);
+    assert.strictEqual(new Set(signals.map(s => s.id)).size, signals.length, set + ': doppelte Kennungen');
+    assert.ok(signals.every(s => s.name && !/[?#]/.test(s.name)), set + ': Name unvollständig');
+    for (const c of cmds) assert.ok([0x21, 0x22].includes(c.request[0]) && ['', '01', '03', '81', '89', 'C0'].includes(c.din), c.id);
+    for (const c of cmds) d.checkRequest(c.request, c.mod);
+  }
+});
+
+test('Wertsuche liest nur und überspringt stumme Steuergeräte', async () => {
+  for (const [car, set] of [['t6', 'vw-t6'], ['citan', 'citan'], ['ford', 'ford']]) {
+    const { t, diag } = await setup(car);
+    const cmds = V.commands(set), found = [];
+    t.sent.length = 0;
+    await diag.run(() => diag.readValues(cmds, (c, data) => c.signals.forEach(s => { if (V.decode(s, data) != null) found.push(s); })));
+    assert.ok(found.length > 40, `${car}: nur ${found.length}`);
+    const requests = t.sent.filter(x => /^[0-9A-F]+$/.test(x));
+    assert.ok(requests.every(x => /^(22[0-9A-F]{4}|21[0-9A-F]{2}|10(01|03|81|89|C0)|3E80)$/.test(x)), car + ': ' + requests.find(x => !/^(22|21|10|3E)/.test(x)));
+    assert.ok(requests.length < cmds.length, `${car}: stumme Geräte nicht übersprungen (${requests.length}/${cmds.length})`);
+    std(t); clean(t);
+  }
+});
+
+// ---------- T6-Komfortschalter ----------
+test('T6-Schalter (lange Codierung): Kanal setzen, prüfen, zurücksetzen, fremde Werte ablehnen', async () => {
+  const bcm = data.T6_SWITCHES[0].mod;
+  assert.deepStrictEqual(data.T6_SWITCHES.map(x => [x.mod.addr, x.channel]), [[9, 3], [9, 4], [9, 6]]);
+  const { t, car, diag, journal } = await setup('t6');
+  for (const { channel: ch } of data.T6_SWITCHES) {
+    await diag.run(() => diag.writeAdapt(bcm, ch, 1, { vin: car.vin, expect: [0, 1] }));
+    assert.strictEqual(car.tp[0x09].shorts[ch], 1);
+  }
+  for (const e of journal.all().reverse()) await diag.run(() => diag.undo(e, { vin: car.vin }));
+  assert.deepStrictEqual(car.tp[0x09].shorts, { 3: 0, 4: 0, 6: 0 });
+  std(t); clean(t);
+  const other = await setup('t6', {}, c => { c.tp[0x09].shorts[3] = 35; });
+  await assert.rejects(other.diag.run(() => other.diag.writeAdapt(bcm, 3, 1, { vin: other.car.vin, expect: [0, 1] })), /passt nicht/);
+  assert.strictEqual(other.car.tp[0x09].shorts[3], 35);
+  assert.ok(!other.t.sent.some(c => c.includes('31BB')), 'darf nicht speichern');
+});
+
 (async () => {
   let failed = 0;
   for (const { name, fn } of tests) {

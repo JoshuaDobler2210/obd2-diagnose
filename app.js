@@ -174,7 +174,7 @@ function renderConn() {
   c.textContent = S.elm ? (S.demo ? 'DEMO' : 'verbunden') : 'nicht verbunden';
   c.className = 'pill ' + (S.elm ? (S.demo ? 'demo' : 'on') : 'off');
   $('offBtn').hidden = !S.elm;
-  $('carCard').hidden = !S.elm;
+  $('carInfo').hidden = !S.elm; // Fahrzeugtyp bleibt auch ohne Adapter wählbar
   setBusy(!!S.busy);
 }
 
@@ -982,7 +982,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 $('q').oninput = lookup;
 $('demoRun').onchange = () => { if (S.demo) S.demo.running = $('demoRun').checked; };
 $('vehicle').innerHTML = VEHICLES.filter(v => v[0] !== 'auto').map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
-$('vehicle').onchange = () => { if (S.vin) store.setItem('veh-' + S.vin, $('vehicle').value); setVehicle($('vehicle').value); };
+$('vehicle').onchange = () => { if (S.elm && S.vin) store.setItem('veh-' + S.vin, $('vehicle').value); setVehicle($('vehicle').value); };
 $('conMod').onchange = () => { $('conCustom').hidden = $('conMod').value !== 'custom'; };
 $('price').value = store.getItem('price') || '';
 $('price').onchange = () => store.setItem('price', $('price').value);
